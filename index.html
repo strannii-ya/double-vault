@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тайна нарисованного дома</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Тайный дом">
+<meta name="theme-color" content="#fce9c8"><meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer"><meta property="og:title" content="Тайна нарисованного дома">
+<meta property="og:description" content="Лично в руки. Восемь улик и потайной сейф."><meta property="og:image" content="https://strannii-ya.github.io/double-vault/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple.png"><link rel="icon" href="icon192.png"><link rel="manifest" href="game.webmanifest"><link rel="preload" href="house.webp" as="image">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;font-size:clamp(12.5px,min(4.28vw,2.44vh),18px);--paper:#fff1cf;--signal:#ff9850;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
+@supports(height:1svh){:root{font-size:clamp(12.5px,min(4.28vw,2.44svh),18px)}}
+body{margin:0;color:var(--paper);font:1rem -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 42% 26%,#263947 0,#111d29 45%,#080e15 85%);-webkit-text-size-adjust:100%;overflow-x:hidden}
+.stage{display:grid;place-items:center;min-height:100vh;min-height:100svh;overflow:hidden;padding:max(8px,env(safe-area-inset-top)) 5px max(8px,env(safe-area-inset-bottom))}
+#safe{position:relative;width:min(22rem,100%);height:38.2rem;border-radius:1.55rem;background:linear-gradient(130deg,#708392,#324657 20%,#192d40 74%,#0d1d2a);border:1px solid #576874;box-shadow:0 1.2rem 3rem #03090ebe,0 .45rem .8rem #03090e9e,inset 0 .11rem .12rem #a8b2ba66,inset 0 -.16rem .1rem #0009;perspective:90rem}
+#safe::before{content:"";position:absolute;inset:.53rem;background:linear-gradient(142deg,#09111a,#233949);border-radius:1.13rem;box-shadow:inset 0 0 1.3rem .6rem #000c,0 1px 1px #fff3}
+#door{position:absolute;inset:.65rem;transform-origin:left center;transform:rotateY(0);transition:transform 1.1s cubic-bezier(.36,.03,.24,1);-webkit-backface-visibility:hidden;backface-visibility:hidden;background:repeating-linear-gradient(90deg,transparent 0,transparent 2px,#e6f4ff04 3px,#00000008 4px),linear-gradient(133deg,#40576b,#263d52 44%,#1b2e3e 87%,#2b4052);border:1px solid #050c12;border-radius:1rem;box-shadow:0 .2rem .25rem #02070fc2,inset 0 2px 2px #bdd4df66,inset 0 -.18rem 2px #0007,inset .09rem 0 1px #bdd4df4d;padding:1.08rem 1.52rem;display:flex;flex-direction:column;justify-content:space-between}
+.open #door{transform:rotateY(-113deg);pointer-events:none}
+.screw{position:absolute;width:.56rem;aspect-ratio:1;border-radius:50%;box-shadow:0 1px 1px #ffffff42,0 -1px 1px #000b;background:linear-gradient(135deg,#81939e,#3b505e 45%,#0b1720 46% 56%,#9fafb7 57%,#364856)}
+.screw:nth-child(1){top:.7rem;left:.7rem}.screw:nth-child(2){top:.7rem;right:.7rem;transform:rotate(77deg)}.screw:nth-child(3){bottom:.7rem;left:.7rem;transform:rotate(50deg)}.screw:nth-child(4){bottom:.7rem;right:.7rem}
+.hinge{position:absolute;left:-.87rem;width:1.05rem;height:3.85rem;border-radius:.22rem;background:linear-gradient(180deg,#ffffff22,transparent 3% 46%,#101d2b 47% 50%,#92a7ba88 51%,transparent 54% 96%,#0007),linear-gradient(90deg,#0d1d28,#798d9e 28%,#354e60 57%,#0c1820);box-shadow:.07rem .12rem .25rem #0009}
+.hinge.a{top:6.25rem}.hinge.b{bottom:6.25rem}
+.header{display:flex;align-items:center;justify-content:space-between;height:5.82rem;gap:.22rem}
+h1{font-size:1.34rem;font-weight:790;letter-spacing:.025em;margin:.48rem 0 .25rem;line-height:1;text-shadow:0 1px 1px #0009;white-space:nowrap}
+#status{display:flex;align-items:center;font-size:.96rem;font-weight:500;gap:.5rem;color:#eff4f8;line-height:1.15}
+#status::before{content:"";flex:none;width:.48rem;height:.48rem;border-radius:50%;background:var(--signal);box-shadow:0 0 0 2px #071525,0 0 .55rem #ff975078}
+.bad #status::before{background:#ff6555;box-shadow:0 0 0 2px #071525,0 0 .6rem #ff513caa}
+.good #status::before{background:#6cffba;box-shadow:0 0 0 2px #071525,0 0 .6rem #63ffbb84}
+#plate{background:linear-gradient(115deg,#c1a477,#f7e4ba 40%,#ceb38c);color:#322617;text-shadow:0 1px 0 #ffefd5aa;min-width:9.55rem;max-width:11.5rem;display:inline-flex;justify-content:center;align-items:center;position:relative;font-size:1.02rem;line-height:1.2;font-weight:720;height:1.65rem;white-space:nowrap;letter-spacing:.02em;border-radius:.19rem;padding:.04rem 1rem;box-shadow:0 .09rem .13rem #0009,inset 0 1px #fff8,inset 0 -1px #0006}
+#plate::before,#plate::after{content:"";position:absolute;background:#786953;box-shadow:inset 0 1px 1px #0007,0 1px #fff8;width:.25rem;height:.25rem;border-radius:50%;top:calc(50% - .125rem)}
+#plate::before{left:.4rem}#plate::after{right:.4rem}
+#plate span{display:inline-block}
+.wheel{flex:none;position:relative;width:5.48rem;height:5.48rem;padding:.3rem;border-radius:50%;background:linear-gradient(145deg,#aebcc2,#253543 32%,#0c141b 64%,#6a7d8b);box-shadow:0 .16rem .25rem #0008,inset 0 1px 1px #dce5eb55}
+#dial{height:100%;border-radius:50%;position:relative;overflow:hidden;background:radial-gradient(circle,#23303b 54%,transparent 55%),repeating-conic-gradient(#ecdfbe 0 1.5deg,transparent 1.5deg 30deg),radial-gradient(circle,#182630 59%,transparent 61%),repeating-conic-gradient(#94a1a5 0 1deg,#101d26 1deg 6deg);transition:transform .35s cubic-bezier(.17,.82,.39,1.12)}
+#dial::before,.spindle,.spindle::before{content:"";position:absolute;inset:15%;border-radius:50%;background:conic-gradient(#627785,#dae1e2,#586b77,#95a7b3,#435968,#b5c2c7,#627785);box-shadow:0 0 0 .12rem #0a151d,0 .3rem .4rem #0007,inset 0 0 0 .08rem #fff4}
+#dial::after{content:"";position:absolute;left:calc(50% - .125rem);top:4%;height:25%;width:.25rem;background:#ff8836;border-radius:.12rem;box-shadow:0 0 0 1px #341302aa}
+.spindle{inset:31%;background:linear-gradient(145deg,#344957 12%,#112330 82%);box-shadow:0 0 0 .1rem #9aadb8,inset .1rem .1rem .25rem #0009}
+.spindle::before{inset:42% 13%;border-radius:.18rem;box-shadow:0 .1rem .1rem #0007;background:linear-gradient(#c0cdd3,#506572)}
+#display{display:flex;align-items:center;justify-content:center;height:6.5rem;border-radius:.65rem;box-shadow:0 .08rem .1rem #d3e2ef55,0 -.08rem .13rem #0008,inset 0 .12rem .45rem #000;background:linear-gradient(155deg,#15262e,#08141c 67%);border:.22rem solid #0b151e}
+.slot{position:relative;height:77%;width:16.5%;display:flex;align-items:center;flex-direction:column;justify-content:space-between}
+.slot+.slot{border-left:1px solid #c0d0e329}
+.slot svg{width:1.38rem;height:1.38rem;fill:none;stroke:#e6dabe;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 0 3px #ffd98730)}
+.slot span{font:600 2.24rem/1 var(--mono);font-variant-numeric:tabular-nums;color:#ffba76;text-shadow:0 0 .55rem #ffaf534f}
+.slot span:empty{width:1.25rem;border-bottom:.17rem solid #5b6970;margin-bottom:.3rem}
+.slot.active span:empty{border-color:var(--signal);box-shadow:0 .16rem .25rem -.1rem #ff984f8a}
+.slot.active svg{stroke:var(--signal)}
+.bad #display{animation:shake .36s ease-in-out}
+.bad .slot span{color:#ff7761}.good .slot span{color:#8bf0bf}
+@keyframes shake{20%,60%{transform:translateX(-.28rem)}40%,80%{transform:translateX(.28rem)}}
+.keys{height:18.55rem;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:.7rem .75rem;padding:.08rem .06rem .22rem}
+button{color:inherit;cursor:pointer;font:inherit;border:0;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;-webkit-user-select:none;user-select:none;outline-offset:.25rem}
+button:focus-visible{outline:2px solid #ffc27c}
+.keys button{display:grid;place-items:center;font:600 1.96rem/1 var(--mono);text-shadow:0 .09rem .13rem #0009;background:linear-gradient(#425c70,#334a5d 46%,#304659);border-radius:.62rem;border:1px solid #566e80;box-shadow:0 0 0 .1rem #0b1824,0 .24rem 0 .05rem #101f2a,0 .3rem .2rem #051018aa,inset 0 .08rem .11rem #ecf8ff38,inset 0 -.1rem .15rem #142633;transition:transform .07s,box-shadow .07s}
+.keys button.util{background:linear-gradient(#284153,#1d3040);border-color:#42596b;color:#f8eada;font:650 .83rem/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:.04em}
+.keys button:active,.keys button.down{transform:translateY(.16rem);box-shadow:0 0 0 .12rem #0b1824,inset 0 .1rem .25rem #06111f88}
+.keys svg{width:1.7rem;height:1.7rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bolt{align-self:center;position:relative;width:6.8rem;height:.68rem;overflow:hidden;border-radius:.16rem;background:#0d1922;box-shadow:0 1px 1px #ffffff58,inset 0 .1rem .16rem #000d}
+.bolt::after{content:"";position:absolute;inset:.08rem .11rem;background:linear-gradient(90deg,transparent 0 82%,#ff8b38 82% 89%,transparent 89%),linear-gradient(#758d9f,#aeBDC5 25%,#526777 60%,#334653);border-radius:.1rem;transition:transform .4s ease-in-out}
+.good .bolt::after{transform:translateX(-73%)}
+#inside{position:absolute;inset:2.1rem 1.7rem 1.8rem;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:1.32rem;visibility:hidden}
+.good #inside{visibility:visible}
+.letter{color:#162634;background:linear-gradient(125deg,#fff7df,#ebe2c9);box-shadow:.12rem .34rem .6rem #0009;transform:rotate(-1.25deg);padding:1.4rem 1.28rem 1.55rem;border-radius:.1rem}
+.letter header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #50616a;padding-bottom:.75rem;font:700 .88rem/1.2 var(--mono);letter-spacing:.04em}
+.letter header span{color:#91391f}
+h2{font:700 1.89rem/1.06 Georgia,serif;letter-spacing:-.025em;margin:1.17rem 0 1.2rem;outline:0}
+.letter p{font-size:1.03rem;line-height:1.38;margin:.88rem 0 0}
+.letter .find{font-weight:700;border-top:1px dashed #7b776e;padding-top:.87rem}
+#close{font-weight:600;min-height:3.1rem;background:#344c60;border:1px solid #678095;box-shadow:0 .16rem .18rem #0007;border-radius:.6rem}
+#close:active{background:#253a4a}
+#hint{width:100%;margin:0;color:#f5f0e2;font-weight:450;font-size:1rem;line-height:1.31;text-wrap:pretty}
+.first .header{height:5.35rem}
+.first #display{height:4.1rem}
+.first .keys{height:17.65rem;gap:.61rem .75rem}
+.first .slot{height:68%;justify-content:center;align-items:center}
+.first .slot svg,#safe:not(.first) #hint{display:none}
+.first .slot span:empty{margin:0;transform:translateY(.89rem)}
+.first .slot:nth-child(3),.first .slot:nth-child(5){border-left:2px solid #d5deeb63}
+@media (prefers-reduced-motion:reduce){#safe *,#safe *::after,#safe *::before{transition:none!important;animation:none!important}}
+
+:root{color-scheme:light;--ink:#34261d;--rust:#9d351f;--book:Georgia,'Times New Roman',serif;--top:max(10px,env(safe-area-inset-top));--btm:max(12px,env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+html,body{margin:0;width:100%;height:100%;overscroll-behavior:none;background:#fbeacb}
+body{color:var(--ink);-webkit-text-size-adjust:100%;overflow:hidden}
+#app{height:100vh;height:100dvh;min-height:320px;overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse at 44% 41%,#ffefd2,#fce9c7 67%,#f4d9aa)}
+#app:before{content:'';position:absolute;inset:0;opacity:.078;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h170v170H0z' filter='url(%23n)'/%3E%3C/svg%3E")}
+#house,#veil,#cover,#dialog{position:absolute;inset:0;width:100%;height:100%}
+#house{pointer-events:none}
+#veil{background:radial-gradient(ellipse at 40% 24%,#3b4550,#1b2732 66%,#0b121a);opacity:0;pointer-events:none}
+#hardware{position:absolute;top:0;left:0;transform-origin:center;z-index:4;color:var(--paper);width:22rem;height:38.2rem}
+#nav{position:absolute;top:var(--top);left:0;right:0;display:flex;padding:0 14px;justify-content:space-between;align-items:center;pointer-events:none;z-index:6}
+#nav button{display:grid;background:#fff6e5df;place-items:center;font-size:14px;min-height:42px;padding:0 15px;font-weight:600;border-radius:24px;border:1px solid #84512b40;pointer-events:auto}
+#nav #sound{width:42px;padding:0;margin-left:auto}
+#sound svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#app.dark #nav button{background:#1b2731d6;border-color:#fff4;color:#ffebc7}
+#cover{text-align:center;pointer-events:none}
+.greet,.lead{position:absolute;left:50%;transform:translateX(-50%);width:100%;padding:0 12px}
+.greet{bottom:calc(52% + min(18.6vw,21vh) + 28px)}
+.cap{font:700 clamp(11px,3vw,13px)/1.3 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--rust)}
+#greeting{font:700 clamp(29px,min(9.3vw,6.15vh),62px)/1.04 var(--book);letter-spacing:-.04em;margin:13px auto 0;max-width:15em;overflow-wrap:anywhere}
+.lead{top:calc(48% + min(18.6vw,21vh) + 20px);pointer-events:auto}
+#lead{margin:0 auto 21px;max-width:21em;font:normal clamp(18px,4.6vw,22px)/1.27 var(--book)}
+#profile{position:absolute;left:15px;top:var(--top);min-height:42px;font-size:14px;padding:0 5px;pointer-events:auto;color:#825a39}
+.red{padding:14px 25px;border-radius:8px;min-height:50px;color:#fff2d9;background:linear-gradient(180deg,#a63b21,#832a17);border:1px solid #712915;box-shadow:0 3px 0 #642412,0 6px 13px #78240a25,inset 0 1px #fff5;font-weight:650;font-size:17px}
+.red:active{transform:translateY(2px);box-shadow:none}
+#pin{position:absolute;display:grid;place-items:center;width:60px;height:60px;transform:translate(-50%,-50%);z-index:2;border-radius:50%}
+#pin:before,#pin:after{content:'';position:absolute;width:15px;height:15px;box-sizing:border-box;border-radius:50%;background:#b23519;border:2px solid #ffefc9;box-shadow:0 0 11px #ffb451,0 0 0 1px #6c3214}
+#pin:after{background:none;border-color:#a53213;animation:pulse 2s infinite}
+@keyframes pulse{0%{opacity:.95;transform:scale(.8)}90%,100%{opacity:0;transform:scale(2.6)}}
+#pin.mini:before{width:11px;height:11px}
+#paper{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,510px);border:1px solid #b2885a;border-bottom:0;border-radius:20px 20px 0 0;background:linear-gradient(125deg,#fff6e0,#ffedcf);box-shadow:0 -4px 23px #45220630;z-index:3;padding:22px 22px calc(var(--btm) + 6px);text-align:left;max-height:calc(100% - var(--top) - 52px);overflow:auto}
+#paper header,.line{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#progress{display:flex;gap:4px}
+#progress i{width:12px;height:5px;border-radius:1px;background:#dccab0}
+#progress .done{background:#315448}#progress .now{background:var(--rust)}
+#paper h2{font:700 clamp(24px,6.3vw,32px)/1.1 var(--book);margin:12px 0 8px;letter-spacing:-.025em}
+#paper p{font-size:clamp(16px,4.35vw,19px);margin:0 0 17px;line-height:1.38;max-width:48ch}
+#paper .red{width:100%;margin-bottom:6px}
+#paper #help{color:#7b2c18;font-size:15px;margin-top:8px;border-left:3px solid #cd8e4a;padding-left:10px}
+.link{color:#71381d;text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:42px}
+#reset{margin-top:9px}
+#entry{display:grid;grid-template-columns:repeat(6,1fr);height:48px;background:#ecd3ab;border-radius:7px;box-shadow:inset 0 2px 5px #6630001c}
+#entry span{display:grid;place-items:center;font:600 26px/1 var(--mono)}
+#entry span:empty:after{content:'';width:.55em;height:.085em;border-radius:3px;background:currentColor;opacity:.33}
+#entry span.active:after{opacity:1;background:#ae462c}
+#entry span+span{border-left:1px solid #8a592542}
+#smallkeys{height:auto;grid-template-rows:repeat(4,clamp(43px,6.5dvh,59px));gap:7px 9px;margin:0 0 6px}
+#smallkeys button{font:600 23px/1 var(--mono);background:#fffaf0;box-shadow:0 2px #b6986e;border:1px solid #bd9d73;border-radius:8px;text-shadow:none;color:#322117}
+#smallkeys .util{font:600 14px/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#eed7b4}
+#smallkeys button:active{box-shadow:inset 0 2px 4px #39230c44;transform:translateY(2px)}
+#paper.bad #entry{animation:shake .38s}
+#notice{font-size:14px;font-weight:650;color:var(--rust)}
+#paper.compact h2{font-size:21px;margin:7px 0}
+#paper.compact p{font-size:16px;margin-bottom:9px}
+#paper.compact{padding-top:14px}
+#paper.ok #entry{color:#134e3d;background:#cae2c7}
+#paper.ok #notice{color:#134e3d}
+#paper.overview{text-align:center}
+#paper.overview p{margin:0 auto 18px}
+#paper.overview .red{width:auto}
+#dialog{z-index:12;display:grid;place-items:center;background:#241506a1;padding:12px}
+#dialog section{width:min(100%,390px);padding:25px;border:1px solid #b38458;border-radius:14px;background:#fff2d6;text-align:center}
+#dialog h3{margin:0 0 8px;font:700 26px/1.1 var(--book)}
+#dialog p{font-size:16px;line-height:1.4}
+#dialog input{display:block;padding:12px;width:100%;font-size:20px;background:#fffaf0;color:#321;border:1px solid #805835;border-radius:6px;margin:12px auto 16px}
+#dialog .link{margin:10px 0 0}
+@media(max-height:660px){#paper{padding:12px 16px var(--btm)}.greet{bottom:calc(52% + min(18.6vw,21vh) + 11px)}#greeting{font-size:28px;margin:7px auto 0}.lead{top:calc(48% + min(18.6vw,21vh) + 6px)}#lead{margin-bottom:10px;font-size:17px}#paper.compact #clue{display:none}#paper.compact #smallkeys{gap:6px;grid-template-rows:repeat(4,42px)}}
+@media(min-aspect-ratio: 6/5){.greet{bottom:calc(52% + 20vh + 9px)}#greeting{font-size:clamp(23px,6vh,42px);margin-top:5px}.lead{top:calc(48% + 21vh + 5px)}#lead{margin-bottom:8px}#paper{left:auto;right:2%;bottom:50%;transform:translateY(50%);width:min(43%,470px);max-height:91%;border-radius:16px;border:1px solid #ae8355}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+#maze{background:#64452c;border-radius:12px;width:min(100%,33vh,305px);margin:0 auto 14px;padding:3px;touch-action:none;user-select:none;-webkit-user-select:none}
+#maze svg{width:100%;display:block}
+#paper.puzzle{padding-top:13px}
+#paper.puzzle #clue{font-size:15px;margin-bottom:9px}
+#paper.puzzle h2{margin-top:6px;font-size:23px}
+#labels{display:none}.first #labels{display:grid;grid-template-columns:repeat(3,1fr);font:650 .92rem/1 var(--mono);letter-spacing:.16em;text-align:center;color:#ffd99d;margin:0}
+#hardware #hint{font-size:.96rem}
+#hardware .first #display{height:3.68rem}
+.first .slot span:empty{transform:translateY(.63rem)}
+#paper{transition:opacity .22s ease}
+#app.dark #nav #map{font-size:14px}
+#profile{display:flex;align-items:center}
+@media(max-height:680px){#paper.puzzle .line{min-height:34px}#paper.puzzle .link{min-height:32px}#paper.puzzle h2{font-size:19px}#paper.puzzle #clue{font-size:14px}}
+
+</style></head>
+<body>
+<div id="app">
+<canvas id="house" aria-label="Рисунок дома с ёлкой, башенкой и чердаком"></canvas><div id="veil"></div>
+<nav id="nav"><button id="map" hidden>Весь дом</button><button id="sound" aria-label="Выключить звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button></nav>
+<section id="cover">
+<div class="greet"><div class="cap">Декабрьское дело</div><div id="greeting"></div></div>
+<div class="lead"><p id="lead"></p><button class="red" id="start">Приблизить сейф</button><div><button id="reset" class="link" hidden>Начать сначала</button></div></div>
+<button id="profile" aria-label="Изменить имя получателя"></button>
+</section>
+<button id="pin" aria-label="Приблизить отмеченное место" hidden></button>
+<section id="paper" hidden>
+<header><div class="cap" id="part"></div><div id="progress"></div></header>
+<h2 id="title"></h2><p id="clue"></p>
+<div id="maze" hidden></div><div id="pad" hidden><div id="entry"></div><div class="line"><div id="notice" role="status"></div><button class="link" id="hidepad">Скрыть клавиши</button></div>
+<div class="keys" id="smallkeys"></div></div>
+<button class="red" id="ask">Ввести код</button>
+<div class="line" id="tools"><button class="link" id="tip">Подсказка</button><button class="link" id="home">К началу</button></div>
+<p id="help" hidden></p></section>
+<div id="hardware" hidden>
+<section id="safe" class="first" aria-label="Двойной сейф">
+<div id="inside" aria-hidden="true">
+<article class="letter">
+<header>ДЕЛО 20/12 <span>КОД ПРИНЯТ</span></header>
+<h2 tabindex="-1"></h2>
+<p id="intro" style="overflow-wrap:anywhere"></p>
+<p id="message"></p>
+<p class="find"></p>
+</article>
+<button type="button" id="close" disabled>Закрыть сейф</button>
+</div>
+<div id="door">
+<i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
+<i class="hinge a"></i><i class="hinge b"></i>
+<div class="header">
+<div><div id="plate"><span>Лично в руки</span></div><h1>ЗАМОК 01</h1><div id="status" role="status" aria-live="polite">Введи код</div></div>
+<div class="wheel" aria-hidden="true"><div id="dial"><i class="spindle"></i></div></div>
+</div>
+<p id="hint">Код — сегодняшняя дата. Введи день, месяц и две последние цифры года.</p>
+<div id="labels"><span>ДД</span><span>ММ</span><span>ГГ</span></div><div id="display" role="img" aria-label="День, месяц, год. Введи шесть цифр.">
+<div class="slot active"><svg viewBox="0 0 24 24"><path d="M12 2 21 12 12 22 3 12Z"/></svg><span></span></div>
+<div class="slot"><svg viewBox="0 0 24 24"><path d="M12 2.6 22 20.5H2Z"/></svg><span></span></div>
+<div class="slot"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17"/></svg><span></span></div>
+<div class="slot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/></svg><span></span></div>
+<div class="slot"><svg viewBox="0 0 24 24"><path d="M12 1.6 15.15 8.3 22.5 9.2 17.1 14.3 18.5 21.7 12 18.1 5.5 21.7 6.9 14.3 1.5 9.2 8.85 8.3Z"/></svg><span></span></div>
+<div class="slot"><svg viewBox="0 0 24 24"><path stroke-width="2.4" stroke-linecap="round" d="M12 3V21M3 12H21"/></svg><span></span></div>
+</div>
+<div class="keys">
+<button type="button">1</button><button type="button">2</button><button type="button">3</button>
+<button type="button">4</button><button type="button">5</button><button type="button">6</button>
+<button type="button">7</button><button type="button">8</button><button type="button">9</button>
+<button type="button" class="util" data-key="clear" aria-label="Сбросить код">СБРОС</button>
+<button type="button">0</button>
+<button type="button" class="util" data-key="erase" aria-label="Стереть последнюю цифру"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M10 4H24Q26 4 26 6V18Q26 20 24 20H10L2 12Z M13 9L19 15M19 9L13 15"/></svg></button>
+</div>
+<div class="bolt" aria-hidden="true"></div>
+</div>
+</section>
+</div>
+<div id="dialog" hidden><section><h3 id="question"></h3><p id="explain"></p><input id="namefield" hidden type="text" maxlength="16" placeholder="Имя" autocomplete="off"><button id="yes" class="red">Начать сначала</button><div><button id="no" class="link">Отмена</button></div></section></div>
+</div><script>'use strict';
+const $=id=>document.getElementById(id),q=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const say=(id,txt)=>$(id).textContent=txt, hide=(id,h=true)=>$(id).hidden=h, put=(id,fn)=>$(id).onclick=fn;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mem={get(k){try{return localStorage.getItem('vd2.'+k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem('vd2.'+k,v)}catch(e){}}};
+const valid=s=>/^[-А-Яа-яЁёA-Za-z]{1,16}$/.test(s||'')?s:'';
+let who=valid(new URLSearchParams(location.hash.slice(1)).get('to'))||valid(mem.get('name'));
+if(who)mem.set('name',who);
+const places=[
+[1040,248,'Чердак','201226'],
+[692,167,'Звучащая лестница','536274','Две чёрные, потом три. И снова две, потом три. По каким ступенькам можно пробежать пальцами и услышать музыку?','Проверь, что за нотами на пианино. До — 1, ре — 2, ми — 3, фа — 4, соль — 5, ля — 6, си — 7.'],
+[839,365,'Двойник','841629','Сыграй три ноты. В чёрном шкафу напротив кто-то сыграет их одновременно с тобой. Подойди поближе.','Проверь край зеркала на чёрном шкафу. Прочти запись в отражении.'],
+[1450,249,'Усатые свидетели','417283','Их дом за решёткой. Проверь ящик под их клеткой. Пройди лабиринт по записке и запомни шесть цифр по пути.','Начни с символа, указанного на карточке. Веди пальцем по светлой дорожке. Чтобы вернуться, коснись пройденной клетки.'],
+[564,217,'Помехи в эфире','318456','Я показываю целый мир, но стоит нажать на кнопку — и я просто чёрный прямоугольник. Проверь столик подо мной.','Нужен столик под телевизором. Начни со второй цифры, третью пропусти.'],
+[678,422,'Здесь уходят парами','952714','Левые стоят рядом с правыми. Все они бывают на улице, но домой дальше прихожей не заходят. Что это за полка?','На обувной полке ищи карточку. Убери обе копии каждой парной цифры.'],
+[979,329,'Вид из комнаты','682937','В твоей комнате есть узкая полка. Книги на ней стояли бы спиной к улице. Осмотри её.','Посмотри на свой подоконник. Из каждого часа вычти 12. Например, 16 часов — это 4 часа дня.'],
+[1244,259,'Мостик','ФАСОЛЬ','В доме есть дверь, за которой сразу улица, хотя до земли ещё далеко. Ищи на ней карточку со стороны комнаты. Дверь не открывай.','Найди карточку на балконной двери. Сложи названия двух нот в одно слово.'],
+[213,345,'Кухня','290538','Найди банку с тем, что ты только что назвала. Последняя карточка спрятана прямо среди сухих зёрен.','Аккуратно достань свёрнутую карточку. Тебе нужны шесть цифр вверху.'],
+[1040,248,'Последний замок','372451']
+];
+let step=Math.max(0,Math.min(10,+mem.get('step')||0)),mode='cover',digits='',locked=false,angle=0,sound=mem.get('mute')!=='1',ctx;
+const $app=$('app'),pic=new Image(),canvas=$('house'),pen=canvas.getContext('2d'),hardware=$('hardware');
+let W,H,dpr,sTop,sBot,cam=null,anim=0,completeTimer=0;
+function save(n){step=n;mem.set('step',n)}
+function unlockAudio(){
+ if(!sound)return;
+ try{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume().catch(()=>{})}catch(e){}
+}
+function tone(f=550,t=.085,wait=0,vol=.052,type='sine'){
+ if(!sound||!ctx)return;
+ try{let o=ctx.createOscillator(),gain=ctx.createGain(),at=ctx.currentTime+wait;o.type=type;o.frequency.setValueAtTime(f,at);gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(vol,at+.009);gain.gain.exponentialRampToValueAtTime(.0001,at+t);o.connect(gain);gain.connect(ctx.destination);o.start(at);o.stop(at+t+.01)}catch(e){}
+}
+function chord(last=false){(last?[392,493.88,587,784,988,1174]:[440,554.37,659.25]).forEach((x,i)=>tone(x,.6,i*.095,.065))}
+function soundLabel(){$('waves').setAttribute('d',sound?'M16 8q4 4 0 8m3-11q7 7 0 14':'M16 9l6 6m0-6l-6 6');$('sound').setAttribute('aria-label',sound?'Выключить звук':'Включить звук')}
+put('sound',()=>{sound=!sound;mem.set('mute',sound?'0':'1');soundLabel();unlockAudio();tone()});soundLabel();
+document.addEventListener('pointerdown',unlockAudio,{passive:true});
+const mapEdges=[[0,1,7,13,14,8,9,10,16,22,21,27,28,29],[0,6,12,18,19,20,26,25,24],[8,2,3,4,5,11,17],[22,23],[14,15]];
+const tags={0:'☾',1:'4',13:'1',8:'7',10:'2',22:'8',27:'3',29:'★',24:'♥',17:'☀',19:'2',3:'9',6:'8',23:'5',26:'6',11:'7'};
+const graph=Array.from({length:30},()=>[]);
+for(const road of mapEdges)road.slice(1).forEach((b,j)=>{let a=road[j];graph[a].push(b);graph[b].push(a)});
+const xy=k=>[25+44*(k%6),24+43*Math.floor(k/6)], route=r=>r.map(k=>xy(k).join(',')).join(' ');
+const maze=$('maze');
+maze.innerHTML='<svg viewBox="0 0 270 220" aria-label="Лабиринт с луной, солнцем, сердцем и звездой"><g fill="none" stroke="#fff5df" stroke-width="33" stroke-linecap="round" stroke-linejoin="round">'+mapEdges.map(r=>'<polyline points="'+route(r)+'"/>').join('')+'</g><polyline id="trail" points="" fill="none" stroke="#ffc475" stroke-linecap="round" stroke-linejoin="round" stroke-width="20"/><g text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" fill="#302719" font-size="19">'+Object.entries(tags).map(([i,t])=>{let [x,y]=xy(+i);return '<text x="'+x+'" y="'+(y+6)+'" '+(isNaN(+t)?'fill="#a63416" font-size="23"':'')+'>'+t+'</text>'}).join('')+'</g></svg>';
+let walked=[];
+function pathStep(e){
+ const b=maze.firstChild.getBoundingClientRect(),x=(e.clientX-b.left)*270/b.width,y=(e.clientY-b.top)*220/b.height;
+ let i=Math.round((x-25)/44),j=Math.round((y-24)/43),k=i+j*6;
+ if(i<0||i>5||j<0||j>4||walked[walked.length-1]===k)return;
+ if(walked.includes(k))walked=walked.slice(0,walked.indexOf(k)+1);
+ else if(!walked.length||graph[walked[walked.length-1]].includes(k))walked.push(k);
+ else if([0,24,17,29].includes(k))walked=[k];else return;
+ $('trail').setAttribute('points',route(walked));tone(280+k*13,.04,0,.022)
+}
+maze.onpointerdown=e=>{maze.setPointerCapture(e.pointerId);pathStep(e)};
+maze.onpointermove=e=>{if(maze.hasPointerCapture(e.pointerId))pathStep(e)};
+
+function size(){
+ W=$app.clientWidth;H=$app.clientHeight;dpr=Math.min(3,devicePixelRatio||1);
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);pen.setTransform(dpr,0,0,dpr,0,0);
+ sTop=$('nav').offsetTop+50;sBot=parseFloat(getComputedStyle($('paper')).paddingBottom)||16;
+}
+const pos=(x,y,k,u,v,d=0)=>({x,y,k,u,v,d});
+const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));
+function dest(){
+ const wide=W>H*1.2,st=Math.min(step,9),p=places[st];
+ if(mode==='cover')return pos(768,274,Math.min(W/1540,H*.43/569),W/2,H*.48);
+ if(mode==='vault'||mode==='letter'){
+  const k=Math.min((W-24)/hardware.offsetWidth,(H-sTop-sBot)/hardware.offsetHeight,1.18);
+  return pos(1040,248,k*hardware.offsetWidth/40,W/2,(sTop+H-sBot)/2,1)
+ }
+ const rect=$('paper').getBoundingClientRect(),avw=wide?rect.left:W,avh=wide?H:rect.top;
+ const mid=avh>160?(avh+sTop-6)/2:avh*.52;
+ if(mode==='overview')return pos(768,270,Math.min(avw/1540,(avh-sTop)/570),avw/2,mid);
+ const zoom=Math.min(avw/345,Math.max(.38,(avh-35)/250),1.9);
+ const fx=clamp(p[0],Math.min(755,avw/(2*zoom)-6),Math.max(770,1536-avw/(2*zoom)+6));
+ return pos(fx,p[1],zoom,avw/2,mid)
+}
+function draw(a){
+ cam=a;const {x,y,k,u,v,d}=a,tx=u-x*k,ty=v-y*k;
+ pen.clearRect(0,0,W,H);
+ if(pic.naturalWidth&&d<1){
+   pen.save();pen.imageSmoothingEnabled=true;pen.imageSmoothingQuality='high';
+   pen.drawImage(pic,tx,ty,1536*k,569*k);
+   pen.globalCompositeOperation='destination-in';
+   for(const [x1,y1,x2,y2,b] of [[tx,ty,tx,ty+569*k,.075],[tx,ty,tx+1536*k,ty,.011]]){
+     let grd=pen.createLinearGradient(x1,y1,x2,y2);grd.addColorStop(0,'transparent');grd.addColorStop(b,'black');grd.addColorStop(1-b,'black');grd.addColorStop(1,'transparent');pen.fillStyle=grd;pen.fillRect(0,0,W,H)
+   }
+   pen.restore();
+   for(let i=1;i<=Math.min(step-1,8);i++){
+     const [xx,yy]=places[i],vx=tx+k*xx,vy=ty+k*yy;
+     pen.beginPath();pen.fillStyle='#315846';pen.lineWidth=1.5;pen.strokeStyle='#fdf0d2';pen.arc(vx,vy,6,0,Math.PI*2);pen.fill();pen.stroke();pen.beginPath();pen.moveTo(vx-3,vy);pen.lineTo(vx-1,vy+2);pen.lineTo(vx+3,vy-2);pen.stroke()
+   }
+ }
+ $('veil').style.opacity=d;
+ if(!hardware.hidden){
+  let sc=k*40/hardware.offsetWidth;
+  hardware.style.transform='translate3d('+(tx+1040*k-hardware.offsetWidth/2)+'px,'+(ty+248*k-hardware.offsetHeight/2)+'px,0) scale('+sc+')';
+ }
+ const active=places[mode==='cover'&&!step?0:Math.min(step,9)];
+ $('pin').style.left=(tx+active[0]*k)+'px';$('pin').style.top=(ty+active[1]*k)+'px';
+}
+function move(ms,done){
+ let id=++anim,A=cam,B=dest();
+ function finish(){draw(dest());if(done)done()}
+ if(!A||reduced||!ms){finish();return}
+ const t0=performance.now();
+ const mix=(a,b,t)=>a+(b-a)*t;
+ function frame(t){
+  if(id!==anim)return;
+  let r=clamp((t-t0)/ms),z=r*r*(3-2*r);
+  if(r>=1){finish();return}
+  let k=A.k*Math.pow(B.k/A.k,z);
+  if(A.k<2.1&&B.k<2.1&&Math.abs(A.x-B.x)>320)k*=1-.58*Math.sin(z*Math.PI);
+  draw(pos(mix(A.x,B.x,z),mix(A.y,B.y,z),k,mix(A.u,B.u,z),mix(A.v,B.v,z),mix(A.d,B.d,z)));
+  requestAnimationFrame(frame)
+ }
+ requestAnimationFrame(frame)
+}
+function refresh(){size();if(cam)draw(dest())}
+addEventListener('resize',refresh);pic.onload=()=>{if(cam)draw(cam)};pic.src='house.webp';
+function textPlate(){
+ let name=who||'Лично в руки';q('#plate span').textContent=name;q('#plate span').style.fontSize=name.length>11?'.79em':'';
+ say('profile',who?'Изменить имя':'Указать имя');
+}
+function cover(){
+ mode='cover';locked=false;digits='';clearTimeout(completeTimer);++anim;
+ ['hardware','paper','map','dialog'].forEach(x=>hide(x));hide('cover',false);hide('pin',false);$('pin').className='mini';$app.className='';$('safe').className='first';textPlate();
+ $('greeting').replaceChildren();
+ if(who)$('greeting').append(who+',',document.createElement('br'));
+ $('greeting').append(who?'узнаёшь этот дом?':'Тайна нарисованного дома');
+ say('lead',step===10?'Все тайники открыты.':step?'Твой путь по дому сохранён.':'На чердаке за лестницей появился маленький сейф.');
+ say('start',step===10?'Прочитать письмо':step?'Продолжить поиски':'Приблизить сейф');hide('reset',!step);move(0)
+}
+function action(){if(locked)return;unlockAudio();tone(490,.1);if(!step||step>=9)vault();else locationView()}
+put('start',action);put('pin',()=>{if(locked)return;if(mode==='point')pad(true);else action()});
+function modal(kind){
+ if(locked)return;let edit=kind==='name';hide('dialog',false);hide('namefield',!edit);
+ say('question',edit?'Кому адресовано дело?':'Начать сначала?');say('explain',edit?'Имя появится на табличке сейфа.':'Все коды придётся ввести заново.');say('yes',edit?'Сохранить':'Начать сначала');
+ if(edit){$('namefield').value=who;$('namefield').focus()}
+ put('yes',()=>{if(edit){const val=valid($('namefield').value.trim());if(!val){say('explain','Напиши имя буквами, до 16 знаков.');return}who=val;mem.set('name',who);try{history.replaceState(null,'','#to='+encodeURIComponent(who))}catch(e){}}else {save(0);walked=[];$('trail').setAttribute('points','')}cover()})
+}
+put('profile',()=>modal('name'));put('reset',()=>modal('reset'));put('no',()=>hide('dialog'));
+function marker(){
+ const at=places[step];
+ say('part',step===9?'Финал':'Улика '+step+' из 8');
+ $('progress').innerHTML=Array.from({length:8},(_,i)=>'<i class="'+(i+1<step?'done':i+1===step?'now':'')+'"></i>').join('');
+ let wide=mode==='overview';
+ say('title',wide?(step===9?'Снова на чердак':at[2]):at[2]);
+ say('clue',wide?(step===9?'Все восемь карточек собраны. Теперь открой последний замок.':'Коснись огонька на рисунке, чтобы рассмотреть следующую улику.'):at[4]);
+ say('ask',wide?(step===9?'К сейфу':'Рассмотреть улику'):step===7?'Ввести слово':'Ввести код');
+ say('map',wide?'К началу':'Весь дом');say('tip','Подсказка');say('help',at[5]||'');hide('maze',wide||step!==3);$('paper').classList.toggle('puzzle',step===3&&!wide);
+}
+function locationView(overview=false){
+ if(locked)return;
+ let prev=mode;mode=overview?'overview':'point';locked=true;digits='';$app.className='';
+ ['hardware','cover','pad','pin','help'].forEach(x=>hide(x));['paper','ask','map'].forEach(x=>hide(x,false));hide('tools',overview);
+ $('paper').className=overview?'overview':'';$('paper').style.opacity=0;$('paper').scrollTop=0;
+ marker();$('pin').className=overview?'mini':'';
+ move(prev==='letter'?1300:850,()=>{$('paper').style.opacity=1;hide('pin',false);locked=false;})
+}
+put('tip',()=>{if(locked)return;hide('help',!$('help').hidden);say('tip',$('help').hidden?'Подсказка':'Спрятать подсказку');move(210)});
+put('home',()=>{if(!locked)cover()});
+put('map',()=>{if(locked)return;if(mode==='overview'||(mode==='vault'&&step!==9)||mode==='letter')cover();else locationView(true)});
+put('ask',()=>{if(!locked){if(mode==='overview')action();else pad(true)}});put('hidepad',()=>pad(false));
+function pad(show){
+ if(locked)return;digits='';mode=show?'pad':'point';
+ hide('maze',show||step!==3);hide('pad',!show);hide('pin',show);hide('tools',show);hide('ask',show);hide('help');say('tip','Подсказка');$('paper').className=show?'compact':step===3?'puzzle':'';
+ if(show){
+  if(step===7){
+   $('smallkeys').innerHTML=Array.from('МОСАФТЬЛИ').map(l=>'<button>'+l+'</button>').join('')+'<button data-key="clear" class="util">СБРОС</button><button>Р</button>'+q('#door [data-key=erase]').outerHTML;
+  }else $('smallkeys').innerHTML=q('#door .keys').innerHTML;
+  say('notice',step===7?'Слово из шести букв':'Шесть цифр с карточки');renderCode()
+ }
+ move(210);$('paper').scrollTop=0;
+}
+function vault(){
+ if(locked)return;locked=true;digits='';angle=0;let end=step>=9;mode='vault';
+ ['cover','paper','pin'].forEach(x=>hide(x));hide('hardware',false);hide('map',false);say('map',end?'Весь дом':'К началу');$app.className='dark';
+ textPlate();$('safe').className=end?'':'first';$('inside').setAttribute('aria-hidden','true');$('door').removeAttribute('inert');$('close').disabled=true;
+ q('#door h1').textContent=end?'ЗАМОК 02':'ЗАМОК 01';say('status',end?'Код с карточек':'Введи дату');
+ say('hint','Дата задания из календаря. День, месяц и последние две цифры года.');
+ $('display').setAttribute('aria-label',end?'Ромб, треугольник, квадрат, круг, звезда, плюс':'День, месяц, год');
+ $('dial').style.transform='rotate(0deg)';renderCode();
+ move(1700,()=>{locked=false;if(step===10)openDoor()})
+}
+function openDoor(){
+ locked=true;let last=step>=9;
+ q('#inside h2').textContent=last?(who?who+', получилось!':'Получилось!'):(who?who+'!':'Лично в руки');
+ say('intro',last?'Всё это время посылка была в доме. Найди её по описанию.':'В квартире спрятана посылка для тебя. А в рисунке — путь к ней.');
+ say('message',last?'У этого шкафа нет вешалок. В нём холодно даже в июле. Когда дверь закрывается, внутри гаснет свет.':'Рассматривай комнаты, ищи настоящие карточки и вводи коды на рисунке.');
+ q('#inside .find').textContent=last?'Ищи свёрток с номером 20/12.':'Сохрани все восемь карточек. Они понадобятся для второго замка.';
+ say('close',last?'Вернуться к дому':'Начать поиски');
+ $('safe').classList.add('good');say('status','Код принят');$('dial').style.transform='rotate('+(angle+330)+'deg)';
+ $('door').setAttribute('inert','');$('inside').setAttribute('aria-hidden','false');tone(145,.15,0,.08,'triangle');tone(220,.18,.19,.09,'triangle');
+ setTimeout(()=>{mode='letter';$('safe').classList.add('open');chord(last);if(last)save(10);else save(1);
+ setTimeout(()=>{$('close').disabled=false;locked=false;say('map','К началу')},reduced?10:830)},reduced?15:480)
+}
+put('close',()=>{if(locked)return;if(step===10){cover();return}locked=true;$('safe').classList.remove('open');setTimeout(()=>{locked=false;locationView(true)},reduced?20:910)});
+function renderCode(){
+ if(mode==='vault'){
+ all('.slot').forEach((s,i)=>{s.querySelector('span').textContent=digits[i]||'';s.classList.toggle('active',i===digits.length)});
+ }else{
+ $('entry').innerHTML=Array.from({length:6},(_,i)=>'<span class="'+(i===digits.length?'active':'')+'">'+(digits[i]||'')+'</span>').join('')
+ }
+}
+function key(k){
+ if(locked||!$('dialog').hidden||!['vault','pad'].includes(mode))return;
+ const big=mode==='vault',word=step===7;
+ if(k==='erase')digits=digits.slice(0,-1);
+ else if(k==='clear')digits='';
+ else if((word?/^[А-ЯЁ]$/:/^[0-9]$/).test(k))digits+=k;
+ else return;
+ unlockAudio();tone(480+(k.charCodeAt(0)%15)*27,.09,0,.055,'triangle');
+ if(big){angle+=(k==='erase'?-35:30+(+k||3)*12);$('dial').style.transform='rotate('+angle+'deg)'}
+ renderCode();
+ if(digits.length<6)return;
+ let ok=digits===places[step][3];locked=true;
+ const target=big?'safe':'paper',label=big?'status':'notice';
+ if(!ok){
+  say(label,word?'Попробуй ещё раз':'Код не подошёл');$(target).classList.add('bad');tone(186,.18,.1,.09,'triangle');tone(125,.25,.2,.07,'triangle');
+  setTimeout(()=>{$(target).classList.remove('bad');digits='';renderCode();locked=false;say(label,big?(step?'Код с карточек':'Введи дату'):word?'Проверь названия нот':'Попробуй ещё раз')},940);
+  return
+ }
+ if(big)return openDoor();
+ say(label,word?'Пароль принят!':'Верно!');$('paper').classList.add('ok');chord();save(step+1);
+ completeTimer=setTimeout(()=>{locked=false;locationView(true)},790)
+}
+for(let elem of [q('#door .keys'),$('smallkeys')])elem.addEventListener('click',e=>{let b=e.target.closest('button');if(b)key(b.dataset.key||b.textContent)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.key==='Enter')$('yes').click();return}
+ if(e.key==='Backspace'){e.preventDefault();key('erase')}else if(e.key==='Escape')key('clear');else if(e.key.length===1)key(e.key.toUpperCase())});
+size();cover();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
