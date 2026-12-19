@@ -5,6 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Тайный дом">
+<script>if(navigator.standalone)document.documentElement.classList.add('ios-home')</script>
 <meta name="theme-color" content="#fce9c8"><meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer"><meta property="og:title" content="Тайна нарисованного дома">
 <meta property="og:description" content="Лично в руки. Восемь улик и потайной сейф."><meta property="og:image" content="https://strannii-ya.github.io/double-vault/icon.png">
@@ -173,11 +174,16 @@ body{color:var(--ink)}
   body{background:#59442f}
   #app{box-shadow:0 0 45px #2f200d55}
 }
-/* The Home Screen viewport can be taller than 100dvh on iOS. */
 @media(max-width:520px){
-  html{background:#fce9c7 radial-gradient(ellipse at 44% 41%,#ffefd2,#fce9c7 67%,#f4d9aa) no-repeat}
-  body,#app{background:transparent}
-  #app{position:fixed;inset:0;height:auto;margin:0}
+  html,body,#app{height:100vh;height:100dvh}
+  #app{position:relative;margin:0}
+  /* iOS can report a short layout viewport on launch. The document itself
+     must occupy 100vh in normal flow, including before the first frame. */
+  html.ios-home,html.ios-home body,html.ios-home #app{height:100vh}
+}
+@media(max-width:520px) and (display-mode:standalone),
+      (max-width:520px) and (display-mode:fullscreen){
+  html,body,#app{height:100vh}
 }
 #app:before{opacity:.14}
 #cover #profile,.link,#pin{background:transparent}
@@ -431,7 +437,9 @@ if(typeof ResizeObserver!=='undefined'){
   if($app.clientWidth!==W||$app.clientHeight!==H)refresh()
  }).observe($app)
 }
-addEventListener('resize',refresh);pic.onload=()=>{if(cam)draw(cam)};pic.src='house.webp';
+addEventListener('resize',refresh);
+addEventListener('pageshow',refresh);
+pic.onload=()=>{if(cam)draw(cam)};pic.src='house.webp';
 function textPlate(){
  let name=who||'Лично в руки';q('#plate span').textContent=name;q('#plate span').style.fontSize=name.length>11?'.79em':'';
  say('profile',who?'Изменить имя':'Указать имя');

@@ -1,4 +1,4 @@
-const key='drawn-home-20261220-05';
+const key='drawn-home-20261220-06';
 const list=['./','./index.html','./play.html','./house.webp','./game.webmanifest','./icon.png','./icon192.png','./apple.png','./ink.woff'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
 const cache=await caches.open(key);
