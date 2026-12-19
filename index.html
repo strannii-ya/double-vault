@@ -74,7 +74,9 @@ h2{font:700 1.89rem/1.06 Georgia,serif;letter-spacing:-.025em;margin:1.17rem 0 1
 .first #display{height:4.1rem}
 .first .keys{height:17.65rem;gap:.61rem .75rem}
 .first .slot{height:68%;justify-content:center;align-items:center}
-.first .slot svg,#safe:not(.first) #hint{display:none}
+.first .slot svg{display:none}
+#safe:not(.first) #display{height:5.8rem}
+#safe:not(.first) .keys{height:17.65rem;gap:.61rem .75rem}
 .first .slot span:empty{margin:0;transform:translateY(.89rem)}
 .first .slot:nth-child(3),.first .slot:nth-child(5){border-left:2px solid #d5deeb63}
 @media (prefers-reduced-motion:reduce){#safe *,#safe *::after,#safe *::before{transition:none!important;animation:none!important}}
@@ -275,12 +277,12 @@ body{color:var(--ink);background:#59442f}
 </div>
 <p id="hint">Код — сегодняшняя дата. Введи день, месяц и две последние цифры года.</p>
 <div id="labels"><span>ДД</span><span>ММ</span><span>ГГ</span></div><div id="display" role="img" aria-label="День, месяц, год. Введи шесть цифр.">
-<div class="slot active"><svg viewBox="0 0 24 24"><path d="M12 2 21 12 12 22 3 12Z"/></svg><span></span></div>
-<div class="slot"><svg viewBox="0 0 24 24"><path d="M12 2.6 22 20.5H2Z"/></svg><span></span></div>
-<div class="slot"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17"/></svg><span></span></div>
-<div class="slot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/></svg><span></span></div>
+<div class="slot active"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17"/></svg><span></span></div>
 <div class="slot"><svg viewBox="0 0 24 24"><path d="M12 1.6 15.15 8.3 22.5 9.2 17.1 14.3 18.5 21.7 12 18.1 5.5 21.7 6.9 14.3 1.5 9.2 8.85 8.3Z"/></svg><span></span></div>
+<div class="slot"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/></svg><span></span></div>
 <div class="slot"><svg viewBox="0 0 24 24"><path stroke-width="2.4" stroke-linecap="round" d="M12 3V21M3 12H21"/></svg><span></span></div>
+<div class="slot"><svg viewBox="0 0 24 24"><path d="M12 21.3C9.1 18.7 1.7 13.8 1.7 8.2C1.7 2.2 8.7 1 12 6.1C15.4 1 22.3 2.4 22.3 8.2C22.3 13.6 15.2 19 12 21.3Z"/></svg><span></span></div>
+<div class="slot"><svg viewBox="0 0 24 24"><path d="M12 2.6 22 20.5H2Z"/></svg><span></span></div>
 </div>
 <div class="keys">
 <button type="button">1</button><button type="button">2</button><button type="button">3</button>
@@ -443,7 +445,7 @@ function marker(){
  $('progress').innerHTML=Array.from({length:8},(_,i)=>'<i class="'+(i+1<step?'done':i+1===step?'now':'')+'"></i>').join('');
  let wide=mode==='overview';
  say('title',wide?(step===9?'Снова на чердак':at[2]):at[2]);
- say('clue',wide?(step===9?'Все восемь карточек собраны. Теперь открой последний замок.':'Коснись огонька на рисунке, чтобы рассмотреть следующую улику.'):at[4]);
+ say('clue',wide?(step===9?'Разложи все восемь карточек. Найди на них знаки с сейфа и введи номера карточек слева направо.':'Коснись огонька на рисунке, чтобы рассмотреть следующую улику.'):at[4]);
  say('ask',wide?(step===9?'К сейфу':'Рассмотреть улику'):step===7?'Ввести слово':'Ввести код');
  say('map',wide?'К началу':'Весь дом');say('tip','Подсказка');say('help',at[5]||'');hide('maze',wide||step!==3);$('paper').classList.toggle('puzzle',step===3&&!wide);
 }
@@ -474,9 +476,9 @@ function vault(){
  if(locked)return;locked=true;digits='';angle=0;let end=step>=9;mode='vault';
  ['cover','paper','pin'].forEach(x=>hide(x));hide('hardware',false);hide('map',false);say('map',end?'Весь дом':'К началу');$app.className='dark';
  textPlate();$('safe').className=end?'':'first';$('inside').setAttribute('aria-hidden','true');$('door').removeAttribute('inert');$('close').disabled=true;
- q('#door h1').textContent=end?'ЗАМОК 02':'ЗАМОК 01';say('status',end?'Код с карточек':'Введи дату');
- say('hint','Дата задания из календаря. День, месяц и последние две цифры года.');
- $('display').setAttribute('aria-label',end?'Ромб, треугольник, квадрат, круг, звезда, плюс':'День, месяц, год');
+ q('#door h1').textContent=end?'ЗАМОК 02':'ЗАМОК 01';say('status',end?'Номера карточек':'Введи дату');
+ say('hint',end?'Под каждым знаком введи номер карточки с таким же знаком.':'Дата задания из календаря. День, месяц и последние две цифры года.');
+ $('display').setAttribute('aria-label',end?'Квадрат, звезда, круг, плюс, сердце, треугольник':'День, месяц, год');
  $('dial').style.transform='rotate(0deg)';renderCode();
  move(1700,()=>{locked=false;if(step===10)openDoor()})
 }
@@ -515,7 +517,7 @@ function key(k){
  const target=big?'safe':'paper',label=big?'status':'notice';
  if(!ok){
   say(label,word?'Попробуй ещё раз':'Код не подошёл');$(target).classList.add('bad');tone(186,.18,.1,.09,'triangle');tone(125,.25,.2,.07,'triangle');
-  setTimeout(()=>{$(target).classList.remove('bad');digits='';renderCode();locked=false;say(label,big?(step?'Код с карточек':'Введи дату'):word?'Проверь названия нот':'Попробуй ещё раз')},940);
+  setTimeout(()=>{$(target).classList.remove('bad');digits='';renderCode();locked=false;say(label,big?(step?'Номера карточек':'Введи дату'):word?'Проверь названия нот':'Попробуй ещё раз')},940);
   return
  }
  if(big)return openDoor();
