@@ -167,8 +167,18 @@ body{color:var(--ink);-webkit-text-size-adjust:100%;overflow:hidden}
 :root{--texture:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h170v170H0z' filter='url(%23n)'/%3E%3C/svg%3E");}
 @font-face{font-family:Sketch;src:url("ink.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
 :root{--book:Sketch,'Segoe Print',Georgia,serif;--ink:#392717;--edge:#422d1d;--pencil:#52371e;--paper:#ffedc9;--note:#fff3d9;--rust:#963e21;--hatch:repeating-linear-gradient(-52deg,transparent 0 3px,#4c321a60 3.6px 4.4px,transparent 5px 6px);--corner:7% 11% 6% 9%/14% 12% 15% 11%}
-body{color:var(--ink);background:#59442f}
-#app{width:min(100%,520px);margin:auto;box-shadow:0 0 45px #2f200d55}
+body{color:var(--ink)}
+#app{width:min(100%,520px);margin:auto}
+@media(min-width:521px){
+  body{background:#59442f}
+  #app{box-shadow:0 0 45px #2f200d55}
+}
+/* The Home Screen viewport can be taller than 100dvh on iOS. */
+@media(max-width:520px){
+  html{background:#fce9c7 radial-gradient(ellipse at 44% 41%,#ffefd2,#fce9c7 67%,#f4d9aa) no-repeat}
+  body,#app{background:transparent}
+  #app{position:fixed;inset:0;height:auto;margin:0}
+}
 #app:before{opacity:.14}
 #cover #profile,.link,#pin{background:transparent}
 #nav button,#app.dark #nav button,#dialog section,#nav #sound{border:1.8px solid var(--ink);background:#ffecc9ea;color:var(--ink);font:700 20px/1 var(--book);border-radius:9% 14% 6% 8%/12% 15% 14% 16%;box-shadow:1px 1px 0 var(--edge)}
@@ -416,6 +426,11 @@ function move(ms,done){
  requestAnimationFrame(frame)
 }
 function refresh(){size();if(cam)draw(dest())}
+if(typeof ResizeObserver!=='undefined'){
+ new ResizeObserver(()=>{
+  if($app.clientWidth!==W||$app.clientHeight!==H)refresh()
+ }).observe($app)
+}
 addEventListener('resize',refresh);pic.onload=()=>{if(cam)draw(cam)};pic.src='house.webp';
 function textPlate(){
  let name=who||'Лично в руки';q('#plate span').textContent=name;q('#plate span').style.fontSize=name.length>11?'.79em':'';
