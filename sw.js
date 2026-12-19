@@ -1,5 +1,5 @@
-const key='drawn-home-20261220-01';
-const list=['./','./index.html','./house.webp','./game.webmanifest','./icon.png','./icon192.png','./apple.png'];
+const key='drawn-home-20261220-02';
+const list=['./','./index.html','./house.webp','./game.webmanifest','./icon.png','./icon192.png','./apple.png','./ink.woff'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
 const cache=await caches.open(key);
 await cache.addAll(list.map(path=>new Request(path,{cache:'reload'})));
