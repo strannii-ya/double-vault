@@ -30,8 +30,8 @@ main{--gap:clamp(25px,5.2vw,88px);gap:var(--gap);align-items:flex-start;padding-
 h1{font-size:clamp(40px,5vw,70px);line-height:.99;letter-spacing:-.032em}
 h1:after{position:absolute;content:'';height:10px;width:38%;left:34%;bottom:-13px;border:3px solid #ac4b2a;border-color:#ac4b2a transparent transparent;border-radius:50%;transform:rotate(-1deg)}
 .sparks{position:absolute;top:-4%;left:26%;width:28px;height:28px;transform:rotate(8deg);animation:gleam 4s ease-in-out infinite}
-.art{position:relative;isolation:isolate;margin:28px -1% 13px;mix-blend-mode:multiply}
-.art img{display:block;width:100%;height:auto;mix-blend-mode:multiply;filter:contrast(1.19) saturate(.65);mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent),linear-gradient(transparent,#000 12%,#000 85%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent,#000 2%,#000 98%,transparent),linear-gradient(transparent,#000 12%,#000 85%,transparent);-webkit-mask-composite:source-in}
+.art{position:relative;isolation:isolate;margin:28px -1% 13px}
+.art canvas{display:block;width:100%;height:auto}
 .light{position:absolute;display:block;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#ffc750aa;box-shadow:0 0 13px 4px #ffb5006e;mix-blend-mode:multiply;animation:shine 4s ease-in-out infinite}
 .star{width:2.1%;left:45.25%;top:13.9%;animation-delay:-3s}
 .tower{width:2.5%;left:92.25%;top:31%;animation-delay:-1s}

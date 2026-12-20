@@ -10,6 +10,7 @@
 <meta name="referrer" content="no-referrer"><meta property="og:title" content="Тайна нарисованного дома">
 <meta property="og:description" content="Лично в руки. Восемь улик и потайной сейф."><meta property="og:image" content="https://strannii-ya.github.io/double-vault/icon.png">
 <link rel="preload" href="ink.woff" as="font" type="font/woff" crossorigin><link rel="apple-touch-icon" sizes="180x180" href="apple.png"><link rel="icon" href="icon192.png"><link rel="manifest" id="gameManifest"><link rel="preload" href="house.webp" as="image">
+<script src="house.js"></script>
 <script src="quest.js"></script>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;font-size:clamp(12.5px,min(4.28vw,2.44vh),18px);--paper:#fff1cf;--signal:#ff9850;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
@@ -463,7 +464,7 @@ say('caseDate',info.long);
 addEventListener('hashchange',()=>location.reload());
 let step=Math.max(0,Math.min(10,+mem.get('step')||0)),mode='cover',digits='',locked=false,angle=0,sound=mem.get('mute')!=='1',ctx;
 const $app=$('app'),pic=new Image(),canvas=$('house'),pen=canvas.getContext('2d'),hardware=$('hardware');
-let W,H,dpr,sTop,sBot,cam=null,anim=0,completeTimer=0;
+let ink=null,W,H,dpr,sTop,sBot,cam=null,anim=0,completeTimer=0;
 function save(n){step=n;mem.set('step',n)}
 function unlockAudio(){
  if(!sound)return;
@@ -531,13 +532,9 @@ function dest(){
 function draw(a){
  cam=a;const {x,y,k,u,v,d}=a,tx=u-x*k,ty=v-y*k;
  pen.clearRect(0,0,W,H);
- if(pic.naturalWidth&&d<1){
+ if(ink&&d<1){
    pen.save();pen.imageSmoothingEnabled=true;pen.imageSmoothingQuality='high';
-   pen.drawImage(pic,tx,ty,1536*k,569*k);
-   pen.globalCompositeOperation='destination-in';
-   for(const [x1,y1,x2,y2,b] of [[tx,ty,tx,ty+569*k,.075],[tx,ty,tx+1536*k,ty,.011]]){
-     let grd=pen.createLinearGradient(x1,y1,x2,y2);grd.addColorStop(0,'transparent');grd.addColorStop(b,'black');grd.addColorStop(1-b,'black');grd.addColorStop(1,'transparent');pen.fillStyle=grd;pen.fillRect(0,0,W,H)
-   }
+   pen.drawImage(ink,tx,ty,1536*k,569*k);
    pen.restore();
    for(let i=1;i<=Math.min(step-1,8);i++){
      const [xx,yy]=places[i],vx=tx+k*xx,vy=ty+k*yy;
@@ -582,7 +579,7 @@ if(typeof ResizeObserver!=='undefined'){
 }
 addEventListener('resize',refresh);
 addEventListener('pageshow',refresh);
-pic.onload=()=>{if(cam)draw(cam)};pic.src='house.webp';
+pic.onload=()=>{ink=houseInk(pic);if(cam)draw(cam)};pic.src='house.webp';
 function textPlate(){
  let name=who||'Лично в руки';const plate=q('#plate span');plate.textContent=name;
  plate.style.fontSize=name.length>11?'.77em':'';
@@ -746,7 +743,7 @@ function initLights(){
     layer.hidden=true;previous=null;
   }
   function paint(ms){
-    if(document.hidden||!cam||cam.d>.85||!(cam.k>0)||!W||!H||!pic.naturalWidth){pause();return}
+    if(document.hidden||!cam||cam.d>.85||!(cam.k>0)||!W||!H||!ink){pause();return}
     const width=Math.round(W*dpr),height=Math.round(H*dpr);
     const sized=layer.width===width&&layer.height===height;
     if(sized&&previous===cam&&(reduced||timer||frame))return;

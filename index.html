@@ -16,7 +16,8 @@ if(/^#(?:to|q)=/.test(location.hash))location.replace('play.html'+location.hash)
 <link rel="icon" href="icon192.png"><link rel="apple-touch-icon" href="apple.png">
 <link rel="preload" as="font" href="ink.woff" type="font/woff" crossorigin>
 <link rel="stylesheet" href="setup.css">
-<script src="quest.js" defer></script><script src="qr.js" defer></script><script src="setup.js" defer></script>
+<link rel="preload" href="house.webp" as="image">
+<script src="house.js" defer></script><script src="quest.js" defer></script><script src="qr.js" defer></script><script src="setup.js" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -44,7 +45,7 @@ if(/^#(?:to|q)=/.test(location.hash))location.replace('play.html'+location.hash)
    <h1>Тайна<br>нарисованного дома</h1>
   </div>
   <div class="art">
-   <img src="house.webp" width="1536" height="569" alt="Дом в разрезе с ёлкой, потайным чердаком и башней">
+   <canvas id="houseArt" width="1536" height="569" role="img" aria-label="Дом в разрезе с ёлкой, потайным чердаком и башней"></canvas>
    <i class="light star"></i><i class="light window"></i><i class="light tower"></i><i class="light dot"></i>
   </div>
   <p class="pitch">В нарисованном доме спрятан сейф. Чтобы его открыть, ребёнку предстоит найти восемь карточек у себя дома. За последней дверцей — подсказка, где искать подарок.</p>
