@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#fce9c8"><meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer"><meta property="og:title" content="Тайна нарисованного дома">
 <meta property="og:description" content="Лично в руки. Восемь улик и потайной сейф."><meta property="og:image" content="https://strannii-ya.github.io/double-vault/icon.png">
-<link rel="preload" href="ink.woff" as="font" type="font/woff" crossorigin><link rel="apple-touch-icon" sizes="180x180" href="apple.png"><link rel="icon" href="icon192.png"><link rel="manifest" href="game.webmanifest"><link rel="preload" href="house.webp" as="image">
+<link rel="preload" href="ink.woff" as="font" type="font/woff" crossorigin><link rel="apple-touch-icon" sizes="180x180" href="apple.png"><link rel="icon" href="icon192.png"><link rel="manifest" id="gameManifest"><link rel="preload" href="house.webp" as="image">
 <script src="quest.js"></script>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;font-size:clamp(12.5px,min(4.28vw,2.44vh),18px);--paper:#fff1cf;--signal:#ff9850;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
@@ -150,7 +150,6 @@ body{color:var(--ink);-webkit-text-size-adjust:100%;overflow:hidden}
 #dialog input{display:block;padding:12px;width:100%;font-size:20px;background:#fffaf0;color:#321;border:1px solid #805835;border-radius:6px;margin:12px auto 16px}
 #dialog .link{margin:10px 0 0}
 @media(max-height:660px){#paper{padding:12px 16px var(--btm)}.greet{bottom:calc(52% + min(18.6vw,21vh) + 11px)}#greeting{font-size:28px;margin:7px auto 0}.lead{top:calc(48% + min(18.6vw,21vh) + 6px)}#lead{margin-bottom:10px;font-size:17px}#paper.compact #clue{display:none}#paper.compact #smallkeys{gap:6px;grid-template-rows:repeat(4,42px)}}
-@media(min-aspect-ratio: 6/5) and (max-height:549px){.greet{bottom:calc(52% + 20vh + 9px)}#greeting{font-size:clamp(23px,6vh,42px);margin-top:5px}.lead{top:calc(48% + 21vh + 5px)}#lead{margin-bottom:8px}#paper{left:auto;right:2%;bottom:50%;transform:translateY(50%);width:min(43%,470px);max-height:91%;border-radius:16px;border:1px solid #ae8355}}
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 #maze{background:#64452c;border-radius:12px;width:min(100%,33vh,305px);margin:0 auto 14px;padding:3px;touch-action:none;user-select:none;-webkit-user-select:none}
 #maze svg{width:100%;display:block}
@@ -170,22 +169,6 @@ body{color:var(--ink);-webkit-text-size-adjust:100%;overflow:hidden}
 @font-face{font-family:Sketch;src:url("ink.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
 :root{--book:Sketch,'Segoe Print',Georgia,serif;--ink:#392717;--edge:#422d1d;--pencil:#52371e;--paper:#ffedc9;--note:#fff3d9;--rust:#963e21;--hatch:repeating-linear-gradient(-52deg,transparent 0 3px,#4c321a60 3.6px 4.4px,transparent 5px 6px);--corner:7% 11% 6% 9%/14% 12% 15% 11%}
 body{color:var(--ink)}
-#app{width:min(100%,520px);margin:auto}
-@media(min-width:521px){
-  body{background:#59442f}
-  #app{box-shadow:0 0 45px #2f200d55}
-}
-@media(max-width:520px){
-  html,body,#app{height:100vh;height:100dvh}
-  #app{position:relative;margin:0}
-  /* iOS can report a short layout viewport on launch. The document itself
-     must occupy 100vh in normal flow, including before the first frame. */
-  html.ios-home,html.ios-home body,html.ios-home #app{height:100vh}
-}
-@media(max-width:520px) and (display-mode:standalone),
-      (max-width:520px) and (display-mode:fullscreen){
-  html,body,#app{height:100vh}
-}
 #app:before{opacity:.14}
 #cover #profile,.link,#pin{background:transparent}
 #nav button,#app.dark #nav button,#dialog section,#nav #sound{border:1.8px solid var(--ink);background:#ffecc9ea;color:var(--ink);font:700 20px/1 var(--book);border-radius:9% 14% 6% 8%/12% 15% 14% 16%;box-shadow:1px 1px 0 var(--edge)}
@@ -252,7 +235,6 @@ body{color:var(--ink)}
 #maze text{font:700 24px var(--book)}
 #maze text[fill]{font:700 23px Georgia,serif}
 @media(max-height:700px){#paper.compact #clue{display:none}#paper:not(.compact) p,#paper.puzzle #clue{font-size:19px}#paper.puzzle .line{margin:0}#paper.puzzle h2{margin:5px 0}.red,#close{min-height:44px;padding:10px 20px}#lead{font-size:21px;max-width:15em;margin-bottom:16px}#cover .greet{bottom:calc(52% + min(18.6vw,21vh,92px) + 15px)}#cover .lead{top:calc(48% + min(18.6vw,21vh,92px) + 12px)}}
-@media(min-width:700px) and (min-height:550px){body{display:grid;place-items:center}#app{width:375px;height:min(100dvh,812px);border-radius:20px}html:root{font-size:16.05px;--top:23px;--btm:21px}#paper p{font-size:21px}#paper.compact p{font-size:19px}#paper .keys{grid-template-rows:repeat(4,51px)}#greeting{font-size:40px}#cover .greet{bottom:calc(52% + 100px)}#cover .lead{top:calc(48% + 95px)}}
 
 #greeting,.letter h2,.letter p{overflow-wrap:anywhere}
 #inside{overflow:auto;justify-content:safe center;padding:7px}
@@ -266,6 +248,126 @@ body{color:var(--ink)}
 #paper #clue,#help{overflow-wrap:anywhere}
 #hardware .first .keys{flex-shrink:1}
 @media(max-height:700px){#cover .lead{top:calc(48% + min(18.6vw,21vh,92px) + 10px)}}
+/* The camera and the text share the space available around the cutout. */
+#app{--beside:0;width:100%;margin:0}
+#sceneSpace{display:none}
+#nav{padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
+#profile{left:max(15px,env(safe-area-inset-left))}
+#paper{overscroll-behavior:contain}
+#app button{touch-action:manipulation}
+#maze, #maze *{-webkit-touch-callout:none;touch-action:none}
+@media (display-mode:standalone),(display-mode:fullscreen){
+  html,body,#app{height:100vh}
+}
+html.ios-home,html.ios-home body,html.ios-home #app{height:100vh}
+@media(min-width:521px){
+  html:root{font-size:clamp(14px,2.42dvh,21px);--top:max(16px,env(safe-area-inset-top));--btm:max(18px,env(safe-area-inset-bottom))}
+  #nav{padding-inline:max(22px,env(safe-area-inset-left)) max(22px,env(safe-area-inset-right))}
+  #nav button,#nav #map,#app.dark #nav #map,#profile,.link{font-size:22px;min-height:48px}
+  #sound svg{width:23px;height:23px}
+  #nav #sound{width:48px}
+  #profile{left:max(22px,env(safe-area-inset-left))}
+  #cover{display:flex;flex-direction:column;gap:clamp(10px,2vh,30px);
+    padding:calc(var(--top) + 54px) max(18px,env(safe-area-inset-right)) var(--btm) max(18px,env(safe-area-inset-left))}
+  #cover .greet,#cover .lead{position:static;transform:none;flex:1 0 auto;display:flex;flex-direction:column;align-items:center}
+  #cover .greet{justify-content:flex-end}
+  #sceneSpace{display:block;flex:0 1 min(34vw,42dvh,490px);min-height:0}
+  #cover .lead{pointer-events:none}
+  #cover .lead button{pointer-events:auto}
+  #caseDate{font-size:clamp(20px,2.4dvh,28px)}
+  #greeting{font-size:clamp(40px,min(8vw,6.3dvh),76px);line-height:.98;margin:clamp(10px,1.6dvh,21px) 0 0}
+  #lead{font-size:clamp(24px,3.5dvh,36px);max-width:17em;margin-bottom:clamp(16px,2.6dvh,32px);text-wrap:balance}
+  #cover .red{font-size:clamp(26px,3.4dvh,34px);padding:14px 32px}
+  #pin{width:70px;height:70px}
+  #pin:before,#pin:after{width:20px;height:20px}
+  #pin.mini:before{width:15px;height:15px}
+  #paper{width:min(92%,665px);padding:clamp(21px,3vw,35px) clamp(24px,4vw,40px) calc(var(--btm) + 7px);
+    max-height:calc(100% - var(--top) - 112px)}
+  #paper .cap{font-size:21px}
+  #paper h2{font-size:clamp(34px,4.6dvh,46px);margin:12px 0 15px}
+  #paper p,#paper.overview p{font-size:clamp(24px,3dvh,31px);line-height:1.15;max-width:26em;text-wrap:balance}
+  #paper .red{min-height:55px;font-size:27px;padding:12px 24px}
+  #paper .line{gap:6px}
+  #paper #help,#notice{font-size:21px}
+  #paper #help{margin-bottom:4px}
+  #progress{gap:6px}
+  #progress i{width:11px;height:11px}
+  #paper.puzzle,#paper.compact{padding-top:19px}
+  #paper.compact h2,#paper.puzzle h2{font-size:32px;margin:8px 0}
+  #paper.compact #clue,#paper.puzzle #clue{font-size:23px}
+  #maze{width:min(100%,43dvh,430px);margin:10px auto 18px;padding:5px}
+  #smallkeys{grid-template-rows:repeat(4,clamp(48px,6.5dvh,72px));gap:10px 13px;margin-bottom:7px}
+  #smallkeys button{font-size:35px}
+  #smallkeys button.util{font-size:21px}
+  #entry{height:60px}
+  #entry span{font-size:38px}
+  #pad .line{margin:2px 0}
+  #dialog section{width:min(94%,455px)}
+  #dialog h3{font-size:32px}
+}
+/* A wide tablet has room for the house and the clue side by side. */
+@media (min-width:720px) and (orientation:landscape), (min-width:521px) and (min-aspect-ratio:6/5){
+  #app{--beside:1}
+  #paper{inset:auto max(3vw,env(safe-area-inset-right)) auto auto;
+    top:calc(50% + (var(--top) + 48px - var(--btm))/2);transform:translateY(-50%);
+    width:clamp(330px,41vw,550px);max-width:56vw;
+    max-height:calc(100% - var(--top) - 60px - var(--btm));
+    border:2px solid var(--edge);border-radius:4% 6% 5% 4%/6% 4% 5% 4%;
+    padding:clamp(18px,2.25vw,32px);box-shadow:2px 3px 0 #60422199,4px 7px 0 #86562423}
+  #paper p,#paper.overview p{font-size:clamp(22px,2.14vw,29px)}
+  #paper .red{width:100%}
+  #paper.compact #clue,#paper.puzzle #clue{font-size:clamp(20px,1.9vw,24px)}
+  #notice,#pad .link{font-size:clamp(17px,1.7vw,21px)}
+  #maze{width:min(100%,calc(103dvh - 395px),392px);min-width:min(100%,214px)}
+}
+@media(min-width:521px) and (max-height:730px){
+  html:root{--top:max(10px,env(safe-area-inset-top));--btm:max(12px,env(safe-area-inset-bottom))}
+  #paper,#paper.compact,#paper.puzzle{padding:13px 19px 14px}
+  #paper .cap{font-size:18px}
+  #paper h2,#paper.puzzle h2,#paper.compact h2{font-size:28px;margin:6px 0 9px}
+  #paper p,#paper.overview p{font-size:21px;margin-bottom:12px}
+  #paper.puzzle #clue,#paper #help{font-size:19px;margin-bottom:6px}
+  #paper .red{min-height:46px;font-size:24px;padding:9px 15px}
+  #paper .link{min-height:43px;font-size:19px}
+  #paper #pad .link,#notice{font-size:17px}
+  #maze{margin:6px auto 12px}
+  #smallkeys{gap:8px 11px}
+  #entry{height:46px}
+  #cover{gap:9px}
+  #cover .red{min-height:46px;font-size:25px;padding:10px 23px}
+  #lead{font-size:23px;margin-bottom:13px}
+  #reset{margin:5px 0 0;min-height:42px}
+}
+@media(min-width:521px) and (max-height:565px){
+  #cover{display:grid;grid-template-columns:53% 1fr;grid-template-rows:1fr 1fr;column-gap:8px;row-gap:14px}
+  #cover .greet,#cover .lead{padding:0}
+  #sceneSpace{grid-column:1;grid-row:1/3;align-self:stretch}
+  #greeting{font-size:clamp(29px,min(4.8vw,8dvh),41px)}
+  #caseDate{font-size:18px}
+  #lead{font-size:21px;max-width:14em}
+  #cover .red{font-size:22px;padding:8px 15px}
+  #paper .line{min-height:36px}
+  #paper.puzzle #clue{font-size:17px}
+  #paper.puzzle #help{font-size:17px}
+  #maze{min-width:0;width:min(100%,max(155px,calc(115dvh - 410px)))}
+  #paper.puzzle .red{margin-bottom:1px}
+  #paper.puzzle #tools{min-height:36px}
+}
+@media(min-width:521px) and (max-height:499px){
+  #cover{padding-block:calc(var(--top) + 45px) var(--btm);row-gap:9px}
+  #cover .lead{justify-content:flex-start}
+  #lead{margin-bottom:8px}
+  #greeting{margin-top:5px}
+  #nav button,#nav #sound,#profile,#reset{min-height:40px;font-size:18px}
+  #nav #sound{width:40px}
+  #paper{top:calc(50% + 20px);max-height:calc(100% - var(--top) - 46px - var(--btm));padding:11px 15px}
+  #paper.compact :is(header,h2){display:none}
+  #paper.compact #smallkeys{grid-template-rows:repeat(4,clamp(34px,10dvh,46px))}
+  #paper.compact #smallkeys button:not(.util){font-size:28px}
+  #paper.compact #entry{height:39px}
+  #paper.compact #pad .line{margin:0}
+  #paper.compact #pad .link{min-height:34px}
+}
 </style></head>
 <body>
 <div id="app">
@@ -273,6 +375,7 @@ body{color:var(--ink)}
 <nav id="nav"><button id="map" hidden>Весь дом</button><button id="sound" aria-label="Выключить звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button></nav>
 <section id="cover">
 <div class="greet"><div class="cap"><span id="caseDate"></span></div><div id="greeting"></div></div>
+<div id="sceneSpace" aria-hidden="true"></div>
 <div class="lead"><p id="lead"></p><button class="red" id="start">Приблизить сейф</button><div><button id="reset" class="link" hidden>Начать сначала</button></div></div>
 <button id="profile" aria-label="Изменить имя получателя"></button>
 </section>
@@ -340,7 +443,13 @@ if(!setup){
 }
 const sessionKey=Quest.pack(setup), info=Quest.describe(setup),prize=Quest.place(setup.route[8]);
 const preview=Quest.fromHash().get('preview')==='1';
-if(!preview)Quest.write('lastGame',sessionKey);
+if(!preview){
+ Quest.write('lastGame',sessionKey);
+ // Safari starts with separate storage, so keep its full invitation URL.
+ const apple='standalone' in navigator || /iP(ad|hone|od)/.test(navigator.userAgent) ||
+   (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+ $('gameManifest').href=!apple && Quest.read('lastGame')===sessionKey?'install.webmanifest':'game.webmanifest'
+}
 const mem={get(k){return preview?'':Quest.read('play.'+sessionKey+'.'+k)},set(k,v){if(!preview)Quest.write('play.'+sessionKey+'.'+k,String(v))}};
 const valid=s=>Quest.validName(s)?s:'';
 let who=valid(mem.get('name'))||setup.name;
@@ -389,23 +498,33 @@ maze.onpointerdown=e=>{maze.setPointerCapture(e.pointerId);pathStep(e)};
 maze.onpointermove=e=>{if(maze.hasPointerCapture(e.pointerId))pathStep(e)};
 
 function size(){
- W=$app.clientWidth;H=$app.clientHeight;dpr=Math.min(3,devicePixelRatio||1);
+ W=$app.clientWidth;H=$app.clientHeight;dpr=Math.min(3,devicePixelRatio||1,Math.sqrt(4300000/Math.max(1,W*H)));
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);pen.setTransform(dpr,0,0,dpr,0,0);
- sTop=$('nav').offsetTop+50;sBot=parseFloat(getComputedStyle($('paper')).paddingBottom)||16;
+ sTop=$('nav').offsetTop+Math.max(50,($('nav').offsetHeight||42)+8);
+ sBot=parseFloat(getComputedStyle($('paper')).paddingBottom)||16;
+ if(W>520)sBot=Math.max(18,parseFloat(getComputedStyle($('cover')).paddingBottom)||18);
 }
 const pos=(x,y,k,u,v,d=0)=>({x,y,k,u,v,d});
 const clamp=(n,min=0,max=1)=>Math.min(max,Math.max(min,n));
 function dest(){
- const wide=W>H*1.2&&H<550,st=Math.min(step,9),p=places[st];
- if(mode==='cover')return pos(768,274,Math.min(W/1540,H*.43/569),W/2,H*.48);
+ const st=Math.min(step,9),p=places[st];
+ if(mode==='cover'){
+  const space=$('sceneSpace').getBoundingClientRect();
+  if(space.width>0 && space.height>0){
+   return pos(768,263,Math.min(space.width/1540,space.height/520),space.left+space.width/2,space.top+space.height/2)
+  }
+  return pos(768,274,Math.min(W/1540,H*.43/569),W/2,H*.48)
+ }
  if(mode==='vault'||mode==='letter'){
-  const k=Math.min((W-24)/hardware.offsetWidth,(H-sTop-sBot)/hardware.offsetHeight,1.18);
+  const k=Math.min((W-24)/hardware.offsetWidth,(H-sTop-sBot)/hardware.offsetHeight,W>520?1.38:1.18);
   return pos(1040,248,k*hardware.offsetWidth/40,W/2,(sTop+H-sBot)/2,1)
  }
- const rect=$('paper').getBoundingClientRect(),avw=wide?rect.left:W,avh=wide?H:rect.top-($app.offsetTop||0);
+ const wide=getComputedStyle($app).getPropertyValue?.('--beside')?.trim()==='1';
+ const rect=$('paper').getBoundingClientRect();
+ const avw=wide?rect.left-8:W,avh=wide?H-sBot:rect.top;
  const mid=avh>160?(avh+sTop-6)/2:avh*.52;
- if(mode==='overview')return pos(768,270,Math.min(avw/1540,(avh-sTop)/570),avw/2,mid);
- const zoom=Math.min(avw/345,Math.max(.38,(avh-35)/250),1.9);
+ if(mode==='overview')return pos(768,265,Math.max(.05,Math.min(avw/(W>520?1620:1540),(avh-sTop)/550)),avw/2,mid);
+ const zoom=Math.min(avw/345,Math.max(.38,(avh-35)/250),2.4);
  const fx=clamp(p[0],Math.min(755,avw/(2*zoom)-6),Math.max(770,1536-avw/(2*zoom)+6));
  return pos(fx,p[1],zoom,avw/2,mid)
 }
@@ -434,13 +553,14 @@ function draw(a){
  $('pin').style.left=(tx+active[0]*k)+'px';$('pin').style.top=(ty+active[1]*k)+'px';
 }
 function move(ms,done){
- let id=++anim,A=cam,B=dest();
+ let id=++anim,A=cam,B=dest(),width=W,height=H;
  function finish(){draw(dest());if(done)done()}
  if(!A||reduced||!ms){finish();return}
  const t0=performance.now();
  const mix=(a,b,t)=>a+(b-a)*t;
  function frame(t){
   if(id!==anim)return;
+  if(width!==W||height!==H){finish();return}
   let r=clamp((t-t0)/ms),z=r*r*(3-2*r);
   if(r>=1){finish();return}
   let k=A.k*Math.pow(B.k/A.k,z);
@@ -450,7 +570,11 @@ function move(ms,done){
  }
  requestAnimationFrame(frame)
 }
-function refresh(){size();if(cam)draw(dest())}
+function refresh(){
+ size();
+ if(!hardware.hidden)textPlate();
+ if(cam)draw(dest())
+}
 if(typeof ResizeObserver!=='undefined'){
  new ResizeObserver(()=>{
   if($app.clientWidth!==W||$app.clientHeight!==H)refresh()
@@ -501,7 +625,10 @@ function locationView(overview=false){
  marker();$('pin').className=overview?'mini':'';
  move(prev==='letter'?1300:850,()=>{$('paper').style.opacity=1;hide('pin',false);locked=false;})
 }
-put('tip',()=>{if(locked)return;hide('help',!$('help').hidden);say('tip',$('help').hidden?'Подсказка':'Спрятать подсказку');move(210)});
+put('tip',()=>{if(locked)return;hide('help',!$('help').hidden);say('tip',$('help').hidden?'Подсказка':'Спрятать подсказку');
+ const paper=$('paper');
+ paper.scrollTop=$('help').hidden?0:paper.scrollHeight;
+ move(210)});
 put('home',()=>{if(!locked)cover()});
 put('map',()=>{if(locked)return;if(mode==='overview'||(mode==='vault'&&step!==9)||mode==='letter')cover();else locationView(true)});
 put('ask',()=>{if(!locked){if(mode==='overview')action();else pad(true)}});put('hidepad',()=>pad(false));
@@ -514,7 +641,7 @@ function pad(show){
   }else $('smallkeys').innerHTML=q('#door .keys').innerHTML;
   say('notice',step===7?'Карточка № 7 · шесть букв':'Код для карточки № '+step);renderCode()
  }
- move(210);$('paper').scrollTop=0;
+ $('paper').scrollTop=0;move(210);
 }
 function vault(){
  if(locked)return;locked=true;digits='';angle=0;let end=step>=9;mode='vault';

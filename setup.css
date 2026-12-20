@@ -160,3 +160,11 @@ dialog .hint{color:var(--sub);margin-bottom:0}
 @media(max-width:355px){.opt{display:none}nav b{display:none}.sheet{padding-left:13px;padding-right:13px}.choice svg{display:none}.inputs{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .routeHint{margin:10px 0 0}
+.install details+details{border-top:0}
+.install ol{margin:0 0 15px;padding-left:1.45em;text-align:left;font-size:15px;line-height:1.42}
+.install li{margin:0 0 9px;padding-left:.2em}
+.install li::marker{font-weight:700;color:var(--clay)}
+#installHelp{margin:16px 0}
+#info{max-height:min(90vh,90dvh);overscroll-behavior:contain}
+#info .x{float:right;position:sticky;top:0;right:0;margin:-10px -15px 0 0;border-radius:50%;background:var(--paper)}
+@media(pointer:coarse){summary,.link,#page3 .link,.row select,.row button{min-height:44px}}

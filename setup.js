@@ -5,6 +5,7 @@ const init=q.fromHash(), restored=q.unpack(init.get('plan'));
 let data=restored||q.unpack(q.read('draft'))||q.fresh(), current=1, timer;
 if(!restored&&data.date<q.today())data.date=q.today();
 const defaultHint=$('hint').textContent;
+$('installHelp').append(document.querySelector('#page3 .install').cloneNode(true));
 const base=new URL('./',location.href).href;
 const make=(tag,text,cls)=>{const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el};
 const icon='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21l1-6L17 2l5 5L9 20zm1-6 5 5m5-15 5 5"/></svg>';

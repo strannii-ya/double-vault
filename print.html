@@ -190,7 +190,7 @@ td .mark{margin:-.2em 0 0 .32em}
 <article class="sheet" id="guide">
 <p class="kicker">Памятка для взрослых · <span id="variant"></span></p>
 <h2>Тайна нарисованного дома</h2>
-<p class="prep">Разрежьте лист по пунктиру и разложите карточки по номерам. Спрячьте подарок отдельно. Для второго задания понадобится зеркало. Отрежьте приглашение внизу и отдайте ребёнку перед стартом. Ответы оставьте у себя.</p>
+<p class="prep">Спрячьте карточки по таблице, а подарок отдельно. Для задания № 2 нужно зеркало. Отрежьте приглашение. Значок игры на Android можно добавить из Chrome. Откройте детскую ссылку и нажмите ⋮ → «Установить и создать ярлык» → «Установить».</p>
 <div class="lock"><h3>Первый замок</h3><span class="stamp" id="when"></span><b class="code" id="first"></b></div>
 <table aria-label="Тайники и ответы">
 <thead><tr><th>№</th><th>Куда спрятать карточку</th><th>Как решить</th><th>Ответ</th></tr></thead>
@@ -257,7 +257,7 @@ function init(){
  $('inviteDate').textContent='Дата игры — '+info.long+'.';
  const url=Quest.link('play.html',o);let qr='';
  try{qr=window.questQR(url)}catch{}
- if(qr){$('qr').innerHTML=qr;$('inviteTip').textContent='Наведи камеру телефона на QR-код и открой игру.'}
+ if(qr){$('qr').innerHTML=qr;$('inviteTip').textContent='Наведи камеру планшета или телефона на QR-код и открой игру.'}
  else{$('qr').hidden=true;$('qrError').hidden=false;$('inviteTip').textContent='Открой ссылку на игру, которую тебе прислали.'}
  $('pdf').href=base+'.pdf';
  photo.addEventListener('load',()=>{ready=true;selectMode()});
