@@ -16,8 +16,9 @@ if(/^#(?:to|q)=/.test(location.hash))location.replace('play.html'+location.hash)
 <link rel="icon" href="icon192.png"><link rel="apple-touch-icon" href="apple.png">
 <link rel="preload" as="font" href="ink.woff" type="font/woff" crossorigin>
 <link rel="stylesheet" href="setup.css">
+<link rel="stylesheet" href="qr.css">
 <link rel="preload" href="house.webp" as="image">
-<script src="house.js" defer></script><script src="quest.js" defer></script><script src="qr.js" defer></script><script src="setup.js" defer></script>
+<script src="house.js" defer></script><script src="vendor.js" defer></script><script src="quest.js" defer></script><script src="qr.js" defer></script><script src="setup.js" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -94,14 +95,14 @@ if(/^#(?:to|q)=/.test(location.hash))location.replace('play.html'+location.hash)
    </div>
    <details id="plan"><summary>Куда всё спрятать и ответы</summary><div id="answers"></div><button data-go="2" class="link">Изменить тайники</button></details>
    <h3>Передайте ребёнку ссылку</h3>
-   <div class="sharebox"><div id="qr" aria-label="QR-код для входа в игру"></div>
+   <div class="sharebox"><button type="button" id="qr" aria-label="Увеличить QR-код" title="Увеличить QR-код" aria-haspopup="dialog"></button>
     <div class="share-actions">
      <button id="copy" class="mainbutton"><svg><use href="#ico-copy"/></svg>Скопировать ссылку</button>
      <button id="send" class="link" hidden><svg><use href="#ico-send"/></svg>Отправить</button>
      <a href="play.html" id="test" target="_blank" rel="noopener" class="link">Проверить игру ↗</a>
     </div>
    </div>
-   <p class="hint" id="hint">Можно навести камеру планшета или телефона на QR-код. Если меняете настройки, отправьте новую ссылку.</p>
+   <p class="hint" id="hint">Нажмите на QR-код, чтобы развернуть его на весь экран. Наведите на него камеру телефона или планшета ребёнка.</p>
    <div class="install">
     <details>
      <summary>Как добавить игру на главный экран Android?</summary>

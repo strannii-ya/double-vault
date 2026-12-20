@@ -39,7 +39,7 @@ const spots={
  ],
  "c": [
   "Стул",
-  "Под сиденьем стула у обеденного стола",
+  "Под сиденьем обеденного стула",
   "За обедом ты опираешься спиной на мою спинку. Загляни под моё сиденье."
  ],
  "f": [
@@ -140,11 +140,11 @@ function fresh(){return {name:'',date:today(),notes:false,route:[...original]}}
 function validName(n){return typeof n==='string'&&n.length<=16&&(!n||/^[\p{L}]+(?:[ -][\p{L}]+)*$/u.test(n))}
 function validDate(v){if(typeof v!=='string'||!/^20\d\d-\d\d-\d\d$/.test(v))return false;const d=new Date(v+'T00:00:00Z');return !isNaN(+d)&&d.toISOString().slice(0,10)===v}
 function place(x){return Array.isArray(x)?['Свой тайник',x[0],x[1]]:spots[x]}
-function check(o){
+function check(o,partial=false){
  if(!o||!validDate(o.date)||!validName(o.name)||typeof o.notes!=='boolean'||!Array.isArray(o.route)||o.route.length!==9)return false;
- const clean=(s,n)=>typeof s==='string'&&s.trim()&&s.length<=n&&!/[\x00-\x1f\x7f]/.test(s);
+ const clean=(s,n)=>typeof s==='string'&&(partial||s.trim())&&s.length<=n&&!/[\x00-\x1f\x7f]/.test(s);
  if(!o.route.every(v=>typeof v==='string'?v.length===1&&Object.hasOwn(spots,v):Array.isArray(v)&&v.length===2&&clean(v[0],36)&&clean(v[1],104)))return false;
- return new Set(o.route.map(p=>place(p)[1].trim().toLowerCase())).size===9
+ return partial||new Set(o.route.map(p=>place(p)[1].trim().toLowerCase())).size===9
 }
 function describe(o){
  const [y,m,d]=o.date.split('-'),date=d+'.'+m+'.'+y;
@@ -161,23 +161,46 @@ function describe(o){
   methods:[o.notes?'Цифры по названиям нот':'Цифры под рисунками','Прочитать в зеркале','От луны до звезды','Каждая вторая цифра','Цифры без пары','Время по циферблату',o.notes?'Фа и соль':'Буквы по номерам','Код на карточке']
  }
 }
-function pack(o){
+function encode(bytes){
+ return btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+}
+function payload(o){
  if(!check(o))throw Error('invalid settings');
- const raw=JSON.stringify([1,o.name,o.date,+o.notes,o.route]);
- return btoa(String.fromCharCode(...new TextEncoder().encode(raw))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+ return new TextEncoder().encode(JSON.stringify([1,o.name,o.date,+o.notes,o.route]))
+}
+// Keep the original token as the stable key for saved progress.
+function pack(o){return encode(payload(o))}
+function shareToken(o){
+ const bytes=payload(o),plain=encode(bytes);
+ if(typeof QuestZip==='undefined'||!o.route.some(Array.isArray))return plain;
+ const zipped='z'+encode(QuestZip.deflate(bytes,{level:9}));
+ return zipped.length<plain.length?zipped:plain
+}
+function expand(bytes){
+ const stream=new QuestZip.Inflate({windowBits:15,chunkSize:8192});
+ // A valid route fits in one chunk. Reject oversized or incomplete input.
+ let result;
+ stream.onData=chunk=>{
+  if(result||chunk.length>=8192)throw Error('oversized settings');
+  result=chunk
+ };
+ if(!stream.push(bytes,false)||!stream.ended||stream.err||stream.strm.avail_in||!result)throw Error('invalid link');
+ return result
 }
 function unpack(token){
  try{
   if(!token||token.length>8500||!/^[\w-]+$/.test(token))return null;
-  const bytes=Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
-  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  const zipped=token[0]==='z',body=zipped?token.slice(1):token;
+  const bytes=Uint8Array.from(atob(body.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  if(encode(bytes)!==body)return null;
+  const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(zipped?expand(bytes):bytes));
   if(!Array.isArray(data)||data.length!==5||data[0]!==1||![0,1].includes(data[3]))return null;
   const o={name:data[1],date:data[2],notes:!!data[3],route:data[4]};
   return check(o)?o:null
  }catch{return null}
 }
 const fromHash=()=>new URLSearchParams(location.hash.slice(1));
-function link(file,o){const url=new URL(file,location.href);url.hash='q='+pack(o);return url.href}
+function link(file,o){const url=new URL(file,location.href);url.hash='q='+shareToken(o);return url.href}
 function read(key){try{return localStorage.getItem('house.'+key)||''}catch{return ''}}
 function write(key,v){try{localStorage.setItem('house.'+key,v)}catch{}}
 function game(){

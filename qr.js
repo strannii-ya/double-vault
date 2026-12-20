@@ -1205,8 +1205,8 @@ QRCode.createBytes = function(buffer, rsBlocks) {
 
 // Only the module geometry is put into the SVG. The URL remains device-local.
 window.questQR = function (url) {
-    if (typeof url !== 'string' || !url || url.length > 2331 || /[^\x20-\x7e]/.test(url)) return '';
-    const qr = new QRCode(0, QRErrorCorrectLevel.M);
+    if (typeof url !== 'string' || !url || url.length > 2953 || /[^\x20-\x7e]/.test(url)) return '';
+    const qr = new QRCode(0, url.length > 2331 ? QRErrorCorrectLevel.L : QRErrorCorrectLevel.M);
     qr.addData(url);
     qr.make();
     const size = qr.getModuleCount();
@@ -1225,4 +1225,27 @@ window.questQR = function (url) {
            '<path fill="#fff" d="M0 0h' + edge + 'v' + edge + 'H0z"/>' +
            '<path fill="#241e18" d="' + runs.join('') + '"/></svg>';
 };
+if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', () => {
+    const trigger = document.getElementById('qr');
+    if (!trigger) return;
+    const dialog = document.createElement('dialog');
+    dialog.id = 'qrZoom';
+    dialog.setAttribute('aria-label', 'QR-код для запуска квеста');
+    dialog.innerHTML = '<button type="button" aria-label="Закрыть QR-код" autofocus>×</button><div></div>';
+    const art = dialog.lastElementChild;
+    document.body.append(dialog);
+    trigger.addEventListener('click', () => {
+        const code = trigger.querySelector('svg');
+        if (!code || dialog.open) return;
+        art.replaceChildren(code.cloneNode(true));
+        dialog.showModal();
+        document.documentElement.classList.add('qr-open');
+    });
+    dialog.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+        document.documentElement.classList.remove('qr-open');
+        art.replaceChildren();
+    });
+    window.addEventListener('beforeprint', () => { if (dialog.open) dialog.close(); });
+});
 })();

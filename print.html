@@ -9,6 +9,7 @@
 <title>Печать · Тайна нарисованного дома</title>
 <link rel="icon" href="icon192.png">
 <link rel="preload" href="ink.woff" as="font" type="font/woff" crossorigin>
+<script src="vendor.js"></script>
 <script src="quest.js"></script>
 <script src="qr.js"></script>
 <style>
@@ -162,6 +163,7 @@ td .mark{margin:-.2em 0 0 .32em}
  #qr{width:54.8mm}
 }
 </style>
+<link rel="stylesheet" href="qr.css">
 </head>
 <body data-mode="cards">
 <main>
@@ -201,7 +203,7 @@ td .mark{margin:-.2em 0 0 .32em}
 <div class="cut"><span>Отрежьте приглашение по линии</span></div>
 <section class="ticket">
 <div class="greeting"><p class="kicker">Приглашение на квест</p><h3 id="welcome"></h3><p>В нарисованном доме есть тайный сейф. Сумеешь его открыть?</p><p id="inviteDate"></p><p id="inviteTip"></p></div>
-<div id="qr"></div>
+<button type="button" id="qr" aria-label="Увеличить QR-код" title="Увеличить QR-код" aria-haspopup="dialog"></button>
 </section>
 </article>
 </div>
@@ -231,10 +233,10 @@ function selectMode(){
 function init(){
  const f=Quest.fromHash();
  const o=location.hash?f.getAll('q').length===1&&Quest.unpack(f.get('q')):Quest.fresh();
- if(!o||(location.hash&&Quest.pack(o)!==f.get('q')))throw Error('Invalid settings');
+ if(!o)throw Error('Invalid settings');
  const info=Quest.describe(o),base=o.notes?'family/notes':'family/cards';
  const variant=o.notes?'С нотами':'С рисунками';
- $('back').href='./#plan='+Quest.pack(o);
+ $('back').href='./#plan='+(f.get('q')||Quest.pack(o));
  $('brief').textContent=[o.name,info.long,variant].filter(Boolean).join(' · ');
  $('variant').textContent=variant;
  $('when').textContent=info.date+' · ДД ММ ГГ';

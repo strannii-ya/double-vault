@@ -1,5 +1,5 @@
-const key='drawn-home-family-04';
-const list=['./','./index.html','./play.html','./quest.js','./setup.js','./setup.css','./print.html','./qr.js','./family/cards.pdf','./family/notes.pdf','./family/cards.png','./family/notes.png','./house.js','./house.webp','./game.webmanifest','./install.webmanifest','./icon.png','./icon192.png','./apple.png','./ink.woff'];
+const key='drawn-home-family-05';
+const list=['./','./index.html','./play.html','./vendor.js','./qr.css','./quest.js','./setup.js','./setup.css','./print.html','./qr.js','./family/cards.pdf','./family/notes.pdf','./family/cards.png','./family/notes.png','./house.js','./house.webp','./game.webmanifest','./install.webmanifest','./icon.png','./icon192.png','./apple.png','./ink.woff'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
 const cache=await caches.open(key);
 await cache.addAll(list.map(path=>new Request(path,{cache:'reload'})));

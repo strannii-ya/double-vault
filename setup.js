@@ -2,7 +2,12 @@
 (()=>{
 const $=id=>document.getElementById(id), q=Quest;
 const init=q.fromHash(), restored=q.unpack(init.get('plan'));
-let data=restored||q.unpack(q.read('draft'))||q.fresh(), current=1, timer;
+function loadDraft(){
+ const raw=q.read('draft');
+ if(!raw.startsWith('{'))return q.unpack(raw);
+ try{const saved=JSON.parse(raw);return q.check(saved,true)?saved:null}catch{return null}
+}
+let data=restored||loadDraft()||q.fresh(), current=1, timer;
 if(!restored&&data.date<q.today())data.date=q.today();
 const artwork=new Image();
 artwork.onload=()=>houseInk(artwork,$('houseArt'));
@@ -39,7 +44,7 @@ async function share(url,friends=false){
 $('friends').onclick=()=>share(base,true);
 $('send').hidden=!navigator.share;
 function remember(){
- if(q.check(data))q.write('draft',q.pack(data))
+ if(q.check(data,true))q.write('draft',q.check(data)?q.pack(data):JSON.stringify(data))
 }
 function fields(){
  $('player').value=data.name;$('day').value=data.date;
@@ -117,7 +122,7 @@ function createRow(i){
    if(other<0||other===i)select.add(new Option(name,id));
    else used.append(new Option(name+' · '+(other===8?'подарок':'№ '+(other+1)),id))
   }
-  select.add(new Option('Свой тайник…','*'));
+  select.add(new Option(Array.isArray(key)&&key[0]||'Свой тайник…','*'));
   if(used.childElementCount)select.append(used);
   select.value=typeof key==='string'?key:'*'
  }
@@ -125,7 +130,7 @@ function createRow(i){
   const key=data.route[i],[,name,text]=q.place(key);body.replaceChildren();
   if(typeof key==='string'){
    const customize=make('button','Изменить текст','link');
-   customize.onclick=()=>{data.route[i]=[name,text];options();details();sync();toggle(true)};
+   customize.onclick=()=>{data.route[i]=[name,text];details();sync();remember();toggle(true)};
    body.append(make('p',text),make('p',name),customize)
   }else{
    const group=make('div',null,'custom');
@@ -133,8 +138,17 @@ function createRow(i){
     const l=make('label',j?'Загадка для ребёнка':'Точное место для подсказки');
     const field=make(tag);field.maxLength=j?104:36;field.value=key[j];if(j)field.rows=3;
     field.placeholder=j?'У меня четыре лапы и мягкое брюхо…':'Под плюшевым медведем';
-    field.oninput=()=>{key[j]=field.value.replace(/\s+/g,' ').trim();$('error').hidden=true;remember()};
-    l.append(field);group.append(l)
+    const count=make('span',null,'counter');count.setAttribute('aria-hidden','true');
+    const updateCount=()=>{
+     count.textContent=field.value.length+' / '+field.maxLength;
+     count.classList.toggle('full',field.value.length>=field.maxLength)
+    };
+    updateCount();field.oninput=()=>{
+     key[j]=field.value.replace(/\s+/g,' ').trim();
+     if(!j)select.selectedOptions[0].textContent=key[j]||'Свой тайник…';
+     updateCount();$('error').hidden=true;remember()
+    };
+    l.prepend(count);l.append(field);group.append(l)
    }
    body.append(group)
   }
@@ -168,7 +182,8 @@ function result(){
  }
  a.append(make('p','Последний замок · □ ☆ ○ + ♡ △ → '+info.last),make('p','Подарок — '+q.place(data.route[8])[1]));
  $('test').href=url+'&preview=1';$('copy').onclick=()=>copy(url);$('send').onclick=()=>share(url);
- const svg=url.length<1400&&window.questQR?window.questQR(url):'';
+ let svg='';
+ try{svg=window.questQR(url)}catch{}
  $('qr').innerHTML=svg;$('qr').hidden=!svg;
  $('hint').textContent=svg?defaultHint:'Для длинной ссылки используйте кнопку копирования. Если меняете настройки, отправьте новую ссылку.';
  $('plan').open=false
