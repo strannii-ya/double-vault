@@ -1,4 +1,4 @@
-const key='drawn-home-family-01';
+const key='drawn-home-family-02';
 const list=['./','./index.html','./play.html','./quest.js','./setup.js','./setup.css','./print.html','./qr.js','./family/cards.pdf','./family/notes.pdf','./family/cards.png','./family/notes.png','./house.webp','./game.webmanifest','./icon.png','./icon192.png','./apple.png','./ink.woff'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
 const cache=await caches.open(key);
@@ -15,7 +15,7 @@ if(req.method!=='GET'||!req.url.startsWith(self.registration.scope))return;
 event.respondWith((async()=>{
 const store=await caches.open(key);
 const val=await store.match(req,{ignoreSearch:true});
-if(req.mode==='navigate'){
+if(req.mode==='navigate'||req.destination==='script'||req.destination==='style'){
  const url=new URL(req.url);url.search='';url.hash='';
  try{const res=await fetch(req,{cache:'no-cache',signal:AbortSignal.timeout(3800)});
  if(res.ok){await store.put(url.href,res.clone());return res}

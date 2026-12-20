@@ -22,8 +22,8 @@ if(/^#(?:to|q)=/.test(location.hash))location.replace('play.html'+location.hash)
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="key" viewBox="0 0 64 48"><path d="M26 30q8-15-6-21C4 3-4 27 12 32q5 2 10-1l25 12 6-2-2-5-4-1 1-4-5-2-2 4-4-2 1-4-4-2-2 3Z" fill="#fac56a"/><path d="M10 17c6-9 15 1 8 6-6 4-11-2-8-6zM26 27l18 9M25 4l2-3m5 10 6-2M3 35l-2 4m12-1 1 6"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12q10-1 19 0m-7-7 7 7-7 7"/></symbol>
-<symbol id="copy" viewBox="0 0 24 24"><path d="M9 5 8 2h14v15l-3-.2M3 6q5 1 13 0l1 16-14-.3Z"/></symbol>
-<symbol id="send" viewBox="0 0 24 24"><path d="M2 10 22 2l-5.5 20-6-7-4 3.5v-6Zm4.5 2.5L22 2 10.5 15"/></symbol>
+<symbol id="ico-copy" viewBox="0 0 24 24"><path d="M9 5 8 2h14v15l-3-.2M3 6q5 1 13 0l1 16-14-.3Z"/></symbol>
+<symbol id="ico-send" viewBox="0 0 24 24"><path d="M2 10 22 2l-5.5 20-6-7-4 3.5v-6Zm4.5 2.5L22 2 10.5 15"/></symbol>
 <symbol id="printer" viewBox="0 0 24 24"><path d="M6 8V2h12v6M6 17H2V8h20v9h-4M6 14h12v8H6zM17 11h1M9 18h6"/></symbol>
 <symbol id="spark" viewBox="0 0 32 32"><path d="M16 1Q16 14 30 15 18 17 16 30 14 17 2 16 15 13 16 1Z" fill="#f6bc53"/></symbol>
 <symbol id="parcel" viewBox="0 0 24 24"><path d="M3 10v12h18V10M2 6h20v5H2zm10 .5V22M12 6C10-3 1 2 6 5.5L12 6c5-10 10-1 5-1z"/></symbol>
@@ -34,7 +34,7 @@ if(/^#(?:to|q)=/.test(location.hash))location.replace('play.html'+location.hash)
  <div class="brand"><svg><use href="#key"/></svg>Домашний квест</div>
  <div class="mastactions">
   <button id="how" class="link">Как играть?</button>
-  <button id="friends" class="link" aria-label="Поделиться с друзьями"><svg><use href="#send"/></svg><span>Поделиться<span class="optional"> с друзьями</span></span></button>
+  <button id="friends" class="link" aria-label="Поделиться с друзьями"><svg><use href="#ico-send"/></svg><span>Поделиться<span class="optional"> с друзьями</span></span></button>
  </div>
 </header>
 <main>
@@ -95,8 +95,8 @@ if(/^#(?:to|q)=/.test(location.hash))location.replace('play.html'+location.hash)
    <h3>Передайте ребёнку ссылку</h3>
    <div class="sharebox"><div id="qr" aria-label="QR-код для входа в игру"></div>
     <div class="share-actions">
-     <button id="copy" class="mainbutton"><svg><use href="#copy"/></svg>Скопировать ссылку</button>
-     <button id="send" class="link" hidden><svg><use href="#send"/></svg>Отправить</button>
+     <button id="copy" class="mainbutton"><svg><use href="#ico-copy"/></svg>Скопировать ссылку</button>
+     <button id="send" class="link" hidden><svg><use href="#ico-send"/></svg>Отправить</button>
      <a href="play.html" id="test" target="_blank" rel="noopener" class="link">Проверить игру ↗</a>
     </div>
    </div>
