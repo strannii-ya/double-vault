@@ -10,6 +10,7 @@
 <meta name="referrer" content="no-referrer"><meta property="og:title" content="Тайна нарисованного дома">
 <meta property="og:description" content="Лично в руки. Восемь улик и потайной сейф."><meta property="og:image" content="https://strannii-ya.github.io/double-vault/icon.png">
 <link rel="preload" href="ink.woff" as="font" type="font/woff" crossorigin><link rel="apple-touch-icon" sizes="180x180" href="apple.png"><link rel="icon" href="icon192.png"><link rel="manifest" href="game.webmanifest"><link rel="preload" href="house.webp" as="image">
+<script src="quest.js"></script>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;font-size:clamp(12.5px,min(4.28vw,2.44vh),18px);--paper:#fff1cf;--signal:#ff9850;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace}
 @supports(height:1svh){:root{font-size:clamp(12.5px,min(4.28vw,2.44svh),18px)}}
@@ -253,13 +254,25 @@ body{color:var(--ink)}
 @media(max-height:700px){#paper.compact #clue{display:none}#paper:not(.compact) p,#paper.puzzle #clue{font-size:19px}#paper.puzzle .line{margin:0}#paper.puzzle h2{margin:5px 0}.red,#close{min-height:44px;padding:10px 20px}#lead{font-size:21px;max-width:15em;margin-bottom:16px}#cover .greet{bottom:calc(52% + min(18.6vw,21vh,92px) + 15px)}#cover .lead{top:calc(48% + min(18.6vw,21vh,92px) + 12px)}}
 @media(min-width:700px) and (min-height:550px){body{display:grid;place-items:center}#app{width:375px;height:min(100dvh,812px);border-radius:20px}html:root{font-size:16.05px;--top:23px;--btm:21px}#paper p{font-size:21px}#paper.compact p{font-size:19px}#paper .keys{grid-template-rows:repeat(4,51px)}#greeting{font-size:40px}#cover .greet{bottom:calc(52% + 100px)}#cover .lead{top:calc(48% + 95px)}}
 
+#greeting,.letter h2,.letter p{overflow-wrap:anywhere}
+#inside{overflow:auto;justify-content:safe center;padding:7px}
+.letter{padding:1.1rem 1rem}
+.letter h2{font-size:1.9rem}
+.showPrize{min-height:42px;padding:0 5px;color:#8b3019;font:inherit;text-decoration:underline;text-underline-offset:.15em}
+#plate span{white-space:nowrap;flex-shrink:0}
+#caseDate{letter-spacing:.045em}
+#hardware #hint{font-size:1.17rem}
+#cover .lead{top:calc(48% + min(18.6vw,21vh,93px) + 19px)}
+#paper #clue,#help{overflow-wrap:anywhere}
+#hardware .first .keys{flex-shrink:1}
+@media(max-height:700px){#cover .lead{top:calc(48% + min(18.6vw,21vh,92px) + 10px)}}
 </style></head>
 <body>
 <div id="app">
 <canvas id="house" aria-label="Рисунок дома с ёлкой, башенкой и чердаком"></canvas><div id="veil"></div>
 <nav id="nav"><button id="map" hidden>Весь дом</button><button id="sound" aria-label="Выключить звук"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button></nav>
 <section id="cover">
-<div class="greet"><div class="cap">Декабрьское дело</div><div id="greeting"></div></div>
+<div class="greet"><div class="cap"><span id="caseDate"></span></div><div id="greeting"></div></div>
 <div class="lead"><p id="lead"></p><button class="red" id="start">Приблизить сейф</button><div><button id="reset" class="link" hidden>Начать сначала</button></div></div>
 <button id="profile" aria-label="Изменить имя получателя"></button>
 </section>
@@ -276,7 +289,7 @@ body{color:var(--ink)}
 <section id="safe" class="first" aria-label="Двойной сейф">
 <div id="inside" aria-hidden="true">
 <article class="letter">
-<header>ДЕЛО 20/12 <span>КОД ПРИНЯТ</span></header>
+<header><b id="stamp"></b><span>КОД ПРИНЯТ</span></header>
 <h2 tabindex="-1"></h2>
 <p id="intro" style="overflow-wrap:anywhere"></p>
 <p id="message"></p>
@@ -291,7 +304,7 @@ body{color:var(--ink)}
 <div><div id="plate"><span>Лично в руки</span></div><h1>ЗАМОК 01</h1><div id="status" role="status" aria-live="polite">Введи код</div></div>
 <div class="wheel" aria-hidden="true"><div id="dial"><i class="spindle"></i></div></div>
 </div>
-<p id="hint">Код — сегодняшняя дата. Введи день, месяц и две последние цифры года.</p>
+<p id="hint">Введи дату игры.</p>
 <div id="labels"><span>ДД</span><span>ММ</span><span>ГГ</span></div><div id="display" role="img" aria-label="День, месяц, год. Введи шесть цифр.">
 <div class="slot active"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17"/></svg><span></span></div>
 <div class="slot"><svg viewBox="0 0 24 24"><path d="M12 1.6 15.15 8.3 22.5 9.2 17.1 14.3 18.5 21.7 12 18.1 5.5 21.7 6.9 14.3 1.5 9.2 8.85 8.3Z"/></svg><span></span></div>
@@ -317,22 +330,28 @@ body{color:var(--ink)}
 const $=id=>document.getElementById(id),q=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const say=(id,txt)=>$(id).textContent=txt, hide=(id,h=true)=>$(id).hidden=h, put=(id,fn)=>$(id).onclick=fn;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mem={get(k){try{return localStorage.getItem('vd2.'+k)||''}catch(e){return ''}},set(k,v){try{localStorage.setItem('vd2.'+k,v)}catch(e){}}};
-const valid=s=>/^[-А-Яа-яЁёA-Za-z]{1,16}$/.test(s||'')?s:'';
-let who=valid(new URLSearchParams(location.hash.slice(1)).get('to'))||valid(mem.get('name'));
-if(who)mem.set('name',who);
-const places=[
-[1040,248,'Чердак','201226'],
-[692,167,'Звучащая лестница','536274','Две чёрные, потом три. И снова две, потом три. По каким ступенькам можно пробежать пальцами и услышать музыку?','Проверь, что за нотами на пианино. До — 1, ре — 2, ми — 3, фа — 4, соль — 5, ля — 6, си — 7.'],
-[839,365,'Двойник','841629','Сыграй три ноты. В чёрном шкафу напротив кто-то сыграет их одновременно с тобой. Подойди поближе.','Проверь край зеркала на чёрном шкафу. Прочти запись в отражении.'],
-[1450,249,'Усатые свидетели','417283','Их дом за решёткой. Проверь ящик под их клеткой. Пройди лабиринт по записке и запомни шесть цифр по пути.','Начни с символа, указанного на карточке. Веди пальцем по светлой дорожке. Чтобы вернуться, коснись пройденной клетки.'],
-[564,217,'Помехи в эфире','318456','Я показываю целый мир, но стоит нажать на кнопку — и я просто чёрный прямоугольник. Проверь столик подо мной.','Нужен столик под телевизором. Начни со второй цифры, третью пропусти.'],
-[678,422,'Здесь уходят парами','952714','Левые стоят рядом с правыми. Все они бывают на улице, но домой дальше прихожей не заходят. Что это за полка?','На обувной полке ищи карточку. Убери обе копии каждой парной цифры.'],
-[979,329,'Вид из комнаты','682937','В твоей комнате есть узкая полка. Книги на ней стояли бы спиной к улице. Осмотри её.','Посмотри на свой подоконник. Из каждого часа вычти 12. Например, 16 часов — это 4 часа дня.'],
-[1244,259,'Мостик','ФАСОЛЬ','В доме есть дверь, за которой сразу улица, хотя до земли ещё далеко. Ищи на ней карточку со стороны комнаты. Дверь не открывай.','Найди карточку на балконной двери. Сложи названия двух нот в одно слово.'],
-[213,345,'Кухня','290538','Найди банку с тем, что ты только что назвала. Последняя карточка спрятана прямо среди сухих зёрен.','Аккуратно достань свёрнутую карточку. Тебе нужны шесть цифр вверху.'],
-[1040,248,'Последний замок','372451']
-];
+const setup=Quest.game();
+if(!setup){
+ const warn=document.createElement('p');
+ warn.style.cssText='padding:15vh 25px;font:700 29px/1.25 var(--book);color:#fff0d1;background:#482f20;min-height:100vh;text-align:center';
+ warn.textContent='Похоже, часть ссылки потерялась. Попроси прислать её ещё раз целиком.';
+ document.body.replaceChildren(warn);
+ throw Error('Incomplete quest link')
+}
+const sessionKey=Quest.pack(setup), info=Quest.describe(setup),prize=Quest.place(setup.route[8]);
+const preview=Quest.fromHash().get('preview')==='1';
+if(!preview)Quest.write('lastGame',sessionKey);
+const mem={get(k){return preview?'':Quest.read('play.'+sessionKey+'.'+k)},set(k,v){if(!preview)Quest.write('play.'+sessionKey+'.'+k,String(v))}};
+const valid=s=>Quest.validName(s)?s:'';
+let who=valid(mem.get('name'))||setup.name;
+const pins=[[692,167],[839,365],[1450,249],[564,217],[678,422],[979,329],[1244,259],[213,345]];
+const places=[[1040,248,'Чердак',info.first],...pins.map(([x,y],i)=>{
+ const [,where,clue]=Quest.place(setup.route[i]);
+ return [x,y,info.titles[i],Quest.codes[i],clue,where.replace(/[.!?]$/,'')+'. '+info.help[i]]
+}),[1040,248,'Последний замок',info.last]];
+say('stamp','ДЕЛО '+info.stamp);
+say('caseDate',info.long);
+addEventListener('hashchange',()=>location.reload());
 let step=Math.max(0,Math.min(10,+mem.get('step')||0)),mode='cover',digits='',locked=false,angle=0,sound=mem.get('mute')!=='1',ctx;
 const $app=$('app'),pic=new Image(),canvas=$('house'),pen=canvas.getContext('2d'),hardware=$('hardware');
 let W,H,dpr,sTop,sBot,cam=null,anim=0,completeTimer=0;
@@ -441,7 +460,9 @@ addEventListener('resize',refresh);
 addEventListener('pageshow',refresh);
 pic.onload=()=>{if(cam)draw(cam)};pic.src='house.webp';
 function textPlate(){
- let name=who||'Лично в руки';q('#plate span').textContent=name;q('#plate span').style.fontSize=name.length>11?'.79em':'';
+ let name=who||'Лично в руки';const plate=q('#plate span');plate.textContent=name;
+ plate.style.fontSize=name.length>11?'.77em':'';
+ plate.style.transform=plate.scrollWidth>plate.parentElement.clientWidth-20?'scaleX('+((plate.parentElement.clientWidth-20)/plate.scrollWidth)+')':'';
  say('profile',who?'Изменить имя':'Указать имя');
 }
 function cover(){
@@ -449,8 +470,8 @@ function cover(){
  ['hardware','paper','map','dialog'].forEach(x=>hide(x));hide('cover',false);hide('pin',false);$('pin').className='mini';$app.className='';$('safe').className='first';textPlate();
  $('greeting').replaceChildren();
  if(who)$('greeting').append(who+',',document.createElement('br'));
- $('greeting').append(who?'узнаёшь этот дом?':'Тайна нарисованного дома');
- say('lead',step===10?'Все тайники открыты.':step?'Твой путь по дому сохранён.':'На чердаке за лестницей появился маленький сейф.');
+ $('greeting').append(who?'откроешь тайник?':'Тайна нарисованного дома');
+ say('lead',step===10?'Все тайники открыты.':step?'Твой путь по дому сохранён.':'На чердаке нарисованного дома спрятан сейф. Заглянем внутрь?');
  say('start',step===10?'Прочитать письмо':step?'Продолжить поиски':'Приблизить сейф');hide('reset',!step);move(0)
 }
 function action(){if(locked)return;unlockAudio();tone(490,.1);if(!step||step>=9)vault();else locationView()}
@@ -459,7 +480,7 @@ function modal(kind){
  if(locked)return;let edit=kind==='name';hide('dialog',false);hide('namefield',!edit);
  say('question',edit?'Кому адресовано дело?':'Начать сначала?');say('explain',edit?'Имя появится на табличке сейфа.':'Все коды придётся ввести заново.');say('yes',edit?'Сохранить':'Начать сначала');
  if(edit){$('namefield').value=who;$('namefield').focus()}
- put('yes',()=>{if(edit){const val=valid($('namefield').value.trim());if(!val){say('explain','Напиши имя буквами, до 16 знаков.');return}who=val;mem.set('name',who);try{history.replaceState(null,'','#to='+encodeURIComponent(who))}catch(e){}}else {save(0);walked=[];$('trail').setAttribute('points','')}cover()})
+ put('yes',()=>{if(edit){const val=valid($('namefield').value.trim());if(!val){say('explain','Напиши имя буквами, до 16 знаков.');return}who=val;mem.set('name',who);{}}else {save(0);walked=[];$('trail').setAttribute('points','')}cover()})
 }
 put('profile',()=>modal('name'));put('reset',()=>modal('reset'));put('no',()=>hide('dialog'));
 function marker(){
@@ -491,7 +512,7 @@ function pad(show){
   if(step===7){
    $('smallkeys').innerHTML=Array.from('МОСАФТЬЛИ').map(l=>'<button>'+l+'</button>').join('')+'<button data-key="clear" class="util">СБРОС</button><button>Р</button>'+q('#door [data-key=erase]').outerHTML;
   }else $('smallkeys').innerHTML=q('#door .keys').innerHTML;
-  say('notice',step===7?'Слово из шести букв':'Шесть цифр с карточки');renderCode()
+  say('notice',step===7?'Карточка № 7 · шесть букв':'Код для карточки № '+step);renderCode()
  }
  move(210);$('paper').scrollTop=0;
 }
@@ -500,7 +521,7 @@ function vault(){
  ['cover','paper','pin'].forEach(x=>hide(x));hide('hardware',false);hide('map',false);say('map',end?'Весь дом':'К началу');$app.className='dark';
  textPlate();$('safe').className=end?'':'first';$('inside').setAttribute('aria-hidden','true');$('door').removeAttribute('inert');$('close').disabled=true;
  q('#door h1').textContent=end?'ЗАМОК 02':'ЗАМОК 01';say('status',end?'Номера карточек':'Введи дату');
- say('hint',end?'Под каждым знаком введи номер карточки с таким же знаком.':'Дата задания из календаря. День, месяц и последние две цифры года.');
+ say('hint',end?'Под каждым знаком введи номер карточки с таким же знаком.':'Дата игры — '+info.long+'. День, месяц и две последние цифры года.');
  $('display').setAttribute('aria-label',end?'Квадрат, звезда, круг, плюс, сердце, треугольник':'День, месяц, год');
  $('dial').style.transform='rotate(0deg)';renderCode();
  move(1700,()=>{locked=false;if(step===10)openDoor()})
@@ -508,9 +529,15 @@ function vault(){
 function openDoor(){
  locked=true;let last=step>=9;
  q('#inside h2').textContent=last?(who?who+', получилось!':'Получилось!'):(who?who+'!':'Лично в руки');
- say('intro',last?'Всё это время посылка была в доме. Найди её по описанию.':'В квартире спрятана посылка для тебя. А в рисунке — путь к ней.');
- say('message',last?'У этого шкафа нет вешалок. В нём холодно даже в июле. Когда дверь закрывается, внутри гаснет свет.':'Рассматривай комнаты, ищи настоящие карточки и вводи коды на рисунке.');
- q('#inside .find').textContent=last?'Ищи свёрток с номером 20/12.':'Сохрани все восемь карточек. Они понадобятся для второго замка.';
+ say('intro',last?'Осталось найти подарок. Вот последняя загадка.':'В доме спрятан подарок. Восемь карточек помогут его найти.');
+ say('message',last?prize[2]:'Касайся огоньков на рисунке. Ищи дома карточку с нужным номером, решай задачу и вводи ответ здесь.');
+ const note=q('#inside .find');
+ note.textContent=last?'':'Собери все восемь карточек. Они откроют второй замок.';
+ if(last){
+  const reveal=document.createElement('button');
+  reveal.type='button';reveal.className='showPrize';reveal.textContent='Показать тайник';
+  reveal.onclick=()=>{note.textContent=prize[1]};note.append(reveal)
+ }
  say('close',last?'Вернуться к дому':'Начать поиски');
  $('safe').classList.add('good');say('status','Код принят');$('dial').style.transform='rotate('+(angle+330)+'deg)';
  $('door').setAttribute('inert','');$('inside').setAttribute('aria-hidden','false');tone(145,.15,0,.08,'triangle');tone(220,.18,.19,.09,'triangle');
@@ -540,7 +567,7 @@ function key(k){
  const target=big?'safe':'paper',label=big?'status':'notice';
  if(!ok){
   say(label,word?'Попробуй ещё раз':'Код не подошёл');$(target).classList.add('bad');tone(186,.18,.1,.09,'triangle');tone(125,.25,.2,.07,'triangle');
-  setTimeout(()=>{$(target).classList.remove('bad');digits='';renderCode();locked=false;say(label,big?(step?'Номера карточек':'Введи дату'):word?'Проверь названия нот':'Попробуй ещё раз')},940);
+  setTimeout(()=>{$(target).classList.remove('bad');digits='';renderCode();locked=false;say(label,big?(step?'Номера карточек':'Введи дату'):word?'Проверь порядок букв':'Попробуй ещё раз')},940);
   return
  }
  if(big)return openDoor();

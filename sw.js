@@ -1,5 +1,5 @@
-const key='drawn-home-20261220-06';
-const list=['./','./index.html','./play.html','./house.webp','./game.webmanifest','./icon.png','./icon192.png','./apple.png','./ink.woff'];
+const key='drawn-home-family-01';
+const list=['./','./index.html','./play.html','./quest.js','./setup.js','./setup.css','./print.html','./qr.js','./family/cards.pdf','./family/notes.pdf','./family/cards.png','./family/notes.png','./house.webp','./game.webmanifest','./icon.png','./icon192.png','./apple.png','./ink.woff'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
 const cache=await caches.open(key);
 await cache.addAll(list.map(path=>new Request(path,{cache:'reload'})));
@@ -20,7 +20,7 @@ if(req.mode==='navigate'){
  try{const res=await fetch(req,{cache:'no-cache',signal:AbortSignal.timeout(3800)});
  if(res.ok){await store.put(url.href,res.clone());return res}
  return val||res
- }catch(e){return val||store.match('./')}
+ }catch(e){return val||Response.error()}
 }
 return val||fetch(req)
 })())

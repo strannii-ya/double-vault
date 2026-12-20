@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fbf2df">
+<title>Печать · Тайна нарисованного дома</title>
+<link rel="icon" href="icon192.png">
+<link rel="preload" href="ink.woff" as="font" type="font/woff" crossorigin>
+<script src="quest.js"></script>
+<script src="qr.js"></script>
+<style>
+@font-face{font-family:Ink;src:url("ink.woff") format("woff");font-weight:700;font-display:swap}
+:root{--ink:#392717;--rust:#963e21;--paper:#fbf2df;--line:#d1bc99;--yellow:#f6ce6c;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden],body[data-mode=cards] #guide,body[data-mode=guide] #cards{display:none!important}
+body,h1,h2,h3,p,fieldset,figure{margin:0}
+body{background:var(--paper);-webkit-text-size-adjust:100%;padding:max(22px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(42px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+body>main{max-width:1140px;margin:auto}
+a{color:inherit;text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+button,.choice{cursor:pointer;touch-action:manipulation}
+.back,.download{display:inline-flex;align-items:center;gap:9px;font-size:15px;min-height:42px}
+.back{text-decoration:none}
+.back:hover,.download:hover{color:var(--rust)}
+.icon{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#panel{display:grid;grid-template-columns:minmax(275px,345px) minmax(0,1fr);gap:clamp(32px,5vw,76px);align-items:start;margin-top:22px}
+.controls{position:sticky;top:20px}
+h1,h2,h3{font-family:Ink,"Segoe Print",cursive;line-height:1.02;font-weight:700}
+h1{font-size:clamp(42px,4.8vw,60px);letter-spacing:-.02em;margin:0 0 14px}
+.kicker,th{font:700 12px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-transform:uppercase;letter-spacing:.11em;color:var(--rust)}
+.controls .kicker{margin-bottom:8px}
+#brief{font-size:16px;color:#634d38;overflow-wrap:anywhere}
+fieldset{border:0;min-width:0;padding:0;margin:26px 0 18px}
+legend{font-weight:700;padding:0 0 8px}
+.choice{display:flex;gap:11px;align-items:center;padding:14px 12px;border:1px solid var(--line);border-radius:10px;background:#fff9ec85;margin-bottom:7px}
+.choice:last-child{margin:0}
+.choice.selected{box-shadow:inset 0 0 0 1px var(--ink);border-color:var(--ink);background:#fff4d2;font-weight:650}
+.choice input{width:18px;height:18px;margin:0;accent-color:var(--ink);flex:none}
+.choice span{flex:1}
+.do{display:flex;justify-content:center;width:100%;gap:10px;align-items:center;min-height:56px;font-size:18px;font-weight:700;border:2px solid var(--ink);border-radius:13px 11px 12px 10px;box-shadow:0 3px 0 var(--ink);background:var(--yellow);padding:11px 14px}
+.do:not(:disabled):hover{background:#ffdb86}
+.do:not(:disabled):active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.do:disabled{opacity:.56;cursor:wait}
+.download{display:flex;width:max-content;max-width:100%;margin:16px auto 7px;font-weight:550}
+#advice{font-size:14px;line-height:1.44;border-top:1px dashed #b89e77;padding-top:15px;color:#634d38}
+.warn{font-size:15px;color:var(--rust);margin-top:14px}
+#failure{max-width:540px;margin:42px 0;font-size:18px}
+#failure h1{font-size:42px}
+.sheet{background:#fff;box-shadow:0 1px 1px #3e30121c,0 5px 22px #39271716;overflow-wrap:anywhere}
+.sheet+.sheet{margin-top:28px}
+body[data-mode=guide] #guide{margin-top:0}
+#sheetImage{width:100%;height:auto;display:block}
+#guide{padding:5% 5.5%;font-size:15px;line-height:1.4}
+#guide h2{font-size:clamp(32px,3.55vw,46px);margin:5px 0 12px}
+#guide h3{font-size:27px}
+#guide .prep{margin-bottom:16px}
+.lock,.gift{display:flex;align-items:center;gap:12px;border-block:1px solid var(--line);padding:10px 0}
+.lock .stamp{margin-left:auto}
+.code,td:last-child,.marks{font:bold 17px/1.12 "SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace;font-variant-numeric:tabular-nums;color:var(--rust)}
+.lock .code{font-size:22px;letter-spacing:.025em}
+table{border-collapse:collapse;table-layout:fixed;width:100%;text-align:left;margin:14px 0}
+th{font-size:11px;letter-spacing:.06em}
+th,td{padding:9px 7px 9px 0;border-bottom:1px solid #e4d6c0;vertical-align:middle}
+td:last-child,th:last-child{padding-right:0;text-align:right}
+th:nth-child(1){width:10%}th:nth-child(2){width:41%}th:nth-child(3){width:32%}th:nth-child(4){width:17%}
+td:first-child{font-weight:700}
+.mark{display:inline-block;vertical-align:middle;width:1.13em;height:1.13em;color:var(--rust)}
+td .mark{margin:-.2em 0 0 .32em}
+.final{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:16px 0}
+.final p{margin-top:4px;max-width:26em}
+.marks{display:grid;grid-template-columns:repeat(6,1fr);flex:none;grid-gap:10px;font-size:20px}
+.marks span{display:grid;justify-items:center;gap:4px}
+.marks .mark{color:var(--ink)}
+.gift{font-weight:600;border-bottom:0}
+.gift h3{flex:none}
+.cut{border-top:1.3px dashed #8e7a5e;position:relative;margin:21px 0 16px;text-align:center}
+.cut span{position:absolute;left:50%;transform:translate(-50%,-55%);white-space:nowrap;background:#fff;padding-inline:10px;font-size:12px;color:#6e573a;line-height:1.15}
+.ticket{display:flex;align-items:center;gap:12px;border:1.5px solid var(--ink);border-radius:10px;padding:12px 10px 12px 18px}
+.greeting{flex:1;min-width:0}
+#guide .ticket h3{font-size:clamp(28px,3.5vw,39px);margin:5px 0}
+.ticket p+p{margin-top:4px}
+#inviteDate{font-weight:700;color:var(--rust)}
+#qr{width:31%;flex:none}
+#qr svg{display:block;width:100%;height:auto;aspect-ratio:1}
+@media screen and (max-width:990px){
+ #panel{grid-template-columns:260px minmax(0,1fr);gap:22px}
+ #guide{font-size:14px}
+ .final,.lock{gap:8px;flex-wrap:wrap}
+ .marks{font-size:18px}
+ #guide h3{font-size:23px}
+ .lock .code{font-size:18px}
+ td:last-child,th{font-size:13px}
+ th{font-size:10px}
+ .choice{font-size:15px}
+}
+@media screen and (max-width:815px){
+ body>main{max-width:665px}
+ .controls{position:static}
+ #panel{display:block;margin-top:12px}
+ h1{margin-bottom:5px}
+ #brief{font-size:15px}
+ fieldset{margin:17px 0 13px}
+ .choice{min-height:44px;padding:10px 13px;margin-bottom:5px}
+ .do{min-height:50px}
+ .download{margin:9px auto 2px}
+ #advice{text-align:center;padding-top:8px}
+ #sheets{margin-top:18px}
+}
+@media screen and (max-width:590px){
+ body{padding-top:max(10px,env(safe-area-inset-top))}
+ #sheets{margin-inline:-10px}
+ #guide{padding:19px 15px}
+ .lock,.gift{display:grid;grid-template-columns:1fr auto}
+ .lock .stamp,.gift p{grid-column:1/-1;grid-row:2;margin:0}
+ .gift{gap:4px}
+ .lock{gap:4px}
+ table,tbody{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{display:grid;grid-template-columns:38px 1fr auto;gap:3px 5px;border-bottom:1px solid #e4d6c0;padding:8px 0}
+ td{display:block;border:0;padding:0}
+ td:nth-child(2){grid-column:2/4;font-weight:600}
+ td:nth-child(3){grid-column:2;color:#745837}
+ td:last-child{grid-column:3;align-self:center;font-size:15px}
+ .ticket{flex-direction:column;align-items:start;padding:14px}
+ #qr{align-self:center;width:72%;max-width:234px}
+ .marks{gap:13px;margin:4px auto}
+ .cut span{font-size:11px}
+}
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body,body>main,#panel,#sheets{display:block;width:100%;max-width:none;height:auto;margin:0;padding:0;background:#fff}
+ body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .screen{display:none!important}
+ .sheet,.sheet+.sheet{box-shadow:none;border:none;margin:0;padding:0;width:100%;height:295mm;page-break-inside:avoid;break-inside:avoid-page}
+ body[data-mode=both] #guide{page-break-before:always;break-before:page}
+ #sheetImage{width:100%;height:100%;object-fit:contain}
+ #guide{font-size:3.55mm;line-height:1.27;position:relative;padding:10.5mm 11mm 0}
+ #guide .kicker{font-size:3.1mm}
+ #guide h2{font-size:10.6mm;margin:1mm 0 2.8mm}
+ #guide h3{font-size:6.1mm}
+ #guide .prep{margin:0 0 3mm}
+ .lock,.gift{padding:2.3mm 0;gap:4mm}
+ .code,td:last-child{font-size:4mm}
+ .lock .code{font-size:5.5mm}
+ table{margin:2.5mm 0;line-height:1.18;font-size:3.45mm}
+ th{font-size:2.75mm}
+ th,td{padding:1.3mm 1.75mm 1.3mm 0}
+ tbody tr{height:11.8mm}
+ .final{margin:3.6mm 0;gap:4mm}
+ .final p{margin-top:1mm}
+ .marks{font-size:5.25mm;gap:3mm}
+ .marks span{gap:1.2mm}
+ .gift{font-size:4.05mm}
+ .cut{position:absolute;bottom:73.5mm;left:11mm;right:11mm;margin:0}
+ .cut span{font-size:3.2mm;padding-inline:3mm}
+ .ticket{position:absolute;bottom:9mm;left:11mm;right:11mm;height:59.6mm;gap:3mm;padding:2mm 2mm 2mm 6mm;border-radius:3mm;font-size:4.1mm;line-height:1.25}
+ #guide .ticket h3{font-size:9mm;margin:2mm 0}
+ .ticket p+p{margin-top:1mm}
+ #qr{width:54.8mm}
+}
+</style>
+</head>
+<body data-mode="cards">
+<main>
+<a class="back screen" href="./" id="back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12.2 3.3 12M11 4l-8 8 8 8"/></svg>К настройкам квеста</a>
+<noscript>Включите JavaScript, чтобы открыть карточки и памятку для печати.</noscript>
+<div id="failure" hidden role="alert"><h1>Не удалось открыть набор</h1><p>Проверьте, что ссылка скопирована целиком, или вернитесь к настройкам и откройте печать ещё раз.</p></div>
+<div id="panel" hidden>
+<section class="controls screen" aria-labelledby="pageTitle">
+<p class="kicker">Тайна нарисованного дома</p>
+<h1 id="pageTitle">Печать квеста</h1>
+<p id="brief"></p>
+<fieldset id="modes">
+<legend>Что напечатать?</legend>
+<label class="choice selected"><input type="radio" name="sheets" value="cards" checked><span>8 карточек на одном листе</span></label>
+<label class="choice"><input type="radio" name="sheets" value="guide"><span>Памятка и приглашение</span></label>
+<label class="choice"><input type="radio" name="sheets" value="both"><span>Оба листа</span></label>
+</fieldset>
+<button type="button" class="do" id="print" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3c-1 0-1-1-1-2V9c0-1 .4-1.6 1.8-1.6h16.6C22 7.4 22 8 22 9v6c0 1.3-.4 2-1.8 2H18M6 13h12v8H6zM18 10h1"/></svg><span id="action">Печатать</span></button>
+<a class="download" id="pdf" download><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Скачать карточки в PDF</a>
+<p id="advice" aria-live="polite"></p>
+<p id="cardError" class="warn" role="alert" hidden>Лист не загрузился. Скачайте карточки в PDF или обновите страницу.</p>
+<p id="qrError" class="warn" role="alert" hidden>Не удалось создать QR-код. Передайте ребёнку ссылку на игру из настроек квеста.</p>
+</section>
+<div id="sheets">
+<figure class="sheet" id="cards"><img id="sheetImage" alt="Восемь карточек квеста с пунктирными линиями для вырезания" width="1600" height="2263" decoding="sync"></figure>
+<article class="sheet" id="guide">
+<p class="kicker">Памятка для взрослых · <span id="variant"></span></p>
+<h2>Тайна нарисованного дома</h2>
+<p class="prep">Разрежьте лист по пунктиру и разложите карточки по номерам. Спрячьте подарок отдельно. Для второго задания понадобится зеркало. Отрежьте приглашение внизу и отдайте ребёнку перед стартом. Ответы оставьте у себя.</p>
+<div class="lock"><h3>Первый замок</h3><span class="stamp" id="when"></span><b class="code" id="first"></b></div>
+<table aria-label="Тайники и ответы">
+<thead><tr><th>№</th><th>Куда спрятать карточку</th><th>Как решить</th><th>Ответ</th></tr></thead>
+<tbody id="route"></tbody></table>
+<div class="final"><div><h3>Второй замок</h3><p>Читайте знаки на сейфе слева направо. Введите номера карточек с такими же знаками.</p></div>
+<div class="marks" id="order"></div></div>
+<div class="gift"><h3>Подарок</h3><p id="gift"></p></div>
+<div class="cut"><span>Отрежьте приглашение по линии</span></div>
+<section class="ticket">
+<div class="greeting"><p class="kicker">Приглашение на квест</p><h3 id="welcome"></h3><p>В нарисованном доме есть тайный сейф. Сумеешь его открыть?</p><p id="inviteDate"></p><p id="inviteTip"></p></div>
+<div id="qr"></div>
+</section>
+</article>
+</div>
+</div>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const btn=$('print'),photo=$('sheetImage');
+let ready=false;
+function symbol(i){
+ const shapes=['M12 2 22 21H2Z','M12 2a10 10 0 1 1-.01 0Z','M3 3H21V21H3Z','M2 12H22M12 2V22','M12 21C10 19 2 14 2 8.5C2 2 8 1 12 6.3C16 1 22 2 22 8.5C22 14 14 19 12 21Z','M16.8 2.5C3-.7-2.7 21 12.6 22a12 12 0 0 0 4.2-.7C8.5 18 8.5 6 16.8 2.5Z','M12 1.3 15.2 8.1 22.7 9.2 17.3 14.6 18.6 22 12 18.4 5.4 22 6.7 14.6 1.3 9.2 8.8 8.1Z','M12 1.5 21 12 12 22.5 3 12Z'];
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+ svg.setAttribute('class','mark');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+ p.setAttribute('d',shapes[i]);p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','2.2');p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');
+ svg.append(p);return svg
+}
+function selectMode(){
+ const selected=document.querySelector('input[name="sheets"]:checked'),mode=selected.value;
+ document.body.dataset.mode=mode;
+ for(const radio of document.querySelectorAll('input[name="sheets"]'))radio.parentElement.classList.toggle('selected',radio===selected);
+ $('action').textContent=mode==='both'?'Печатать 2 листа':'Печатать 1 лист';
+ $('advice').textContent=mode==='both'?'А4, односторонняя печать. Ответы для взрослых должны остаться на отдельном листе.':mode==='guide'?'А4, односторонняя печать. Отрежьте нижнюю часть с приглашением. Остальное оставьте у себя.':'А4, односторонняя печать. Разрежьте лист по пунктиру. Номера и знаки в углах пригодятся в финале.';
+ btn.disabled=mode!=='guide'&&!ready
+}
+function init(){
+ const f=Quest.fromHash();
+ const o=location.hash?f.getAll('q').length===1&&Quest.unpack(f.get('q')):Quest.fresh();
+ if(!o||(location.hash&&Quest.pack(o)!==f.get('q')))throw Error('Invalid settings');
+ const info=Quest.describe(o),base=o.notes?'family/notes':'family/cards';
+ const variant=o.notes?'С нотами':'С рисунками';
+ $('back').href='./#plan='+Quest.pack(o);
+ $('brief').textContent=[o.name,info.long,variant].filter(Boolean).join(' · ');
+ $('variant').textContent=variant;
+ $('when').textContent=info.date+' · ДД ММ ГГ';
+ $('first').textContent=info.first;
+ const route=$('route');
+ o.route.slice(0,8).forEach((v,i)=>{
+  const row=document.createElement('tr');
+  for(const [k,t] of [i+1,Quest.place(v)[1],info.methods[i],Quest.codes[i]].entries()){
+   const cell=document.createElement('td');cell.textContent=t;
+   if(k===0){cell.append(symbol(i));cell.setAttribute('aria-label',(i+1)+' '+Quest.signs[i])}
+   row.append(cell)
+  }
+  route.append(row)
+ });
+ const order=$('order');
+ for(const digit of info.last){const n=document.createElement('span');n.append(symbol(+digit-1),digit);order.append(n)}
+ order.setAttribute('aria-label','Код второго замка '+info.last);
+ $('gift').textContent=Quest.place(o.route[8])[1];
+ $('welcome').textContent=o.name?o.name+'!':'Тайна нарисованного дома';
+ $('inviteDate').textContent='Дата игры — '+info.long+'.';
+ const url=Quest.link('play.html',o);let qr='';
+ try{qr=window.questQR(url)}catch{}
+ if(qr){$('qr').innerHTML=qr;$('inviteTip').textContent='Наведи камеру телефона на QR-код и открой игру.'}
+ else{$('qr').hidden=true;$('qrError').hidden=false;$('inviteTip').textContent='Открой ссылку на игру, которую тебе прислали.'}
+ $('pdf').href=base+'.pdf';
+ photo.addEventListener('load',()=>{ready=true;selectMode()});
+ photo.addEventListener('error',()=>{$('cardError').hidden=false;ready=false;selectMode()});
+ photo.src=base+'.png';
+ $('modes').addEventListener('change',selectMode);
+ btn.addEventListener('click',()=>{if(!btn.disabled)window.print()});
+ window.addEventListener('pageshow',selectMode);
+ selectMode();$('panel').hidden=false
+}
+try{init()}catch{$('panel').hidden=true;$('failure').hidden=false;$('back').href='./'}
+window.addEventListener('hashchange',()=>location.reload());
+})();
+</script>
+</body>
+</html>
